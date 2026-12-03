@@ -1,0 +1,395 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Colour of Home · The Quiet Between Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/comic.css?v=9">
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="keep-state">&larr; cover</a>
+  <div class="chapter-name">Chapter Five · The Colour of Home</div>
+  <span style="width:60px"></span>
+</header>
+<main class="book" id="comic"></main>
+
+<script src="engine/comic.js?v=11"></script>
+<script>
+/* Script: assets/story/chapter_05.txt + ending_a.txt, ending_b.txt, ending_c.txt */
+var F = function (s) { return s.flags; };
+var is = function (flag, value) { return function (s) { return F(s)[flag] === value; }; };
+var years = function (s) { return F(s).together === "1987" ? "four" : "five"; };
+
+Comic.start({
+  id: "ch5",
+  title: "Chapter Five",
+  era: "present",
+  year: "DEC 29 1991",
+  unlocks: 6,
+  pages: [
+
+    /* ===== the cabin ===== */
+    { clock: "LIVE · 14:45 CST", panels: [
+      { w: 6, h: "xtall", bg: "ORBITAL_OBSERVATORY", pos: "40% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_worried", x: 54, h: 62, flip: true }],
+        text: [
+          ["cap", "Elena, back inside, helmet off. Thomas strapped into his seat, grey and unconscious. She holds his wrist."],
+          ["radio", "ELENA", "His pulse is thready. He won't make twelve hours, Mara. You know he won't.", "l"]
+        ] },
+      // the key is the heart of the final choice: it sits clear at the top, captions underneath
+      { w: 6, h: "tall", black: true, bottom: true,
+        props: [{ o: "emergency_override_key", x: 37, y: 5, w: 26 }],
+        text: [
+          ["cap", "BACKUP CONTROL. One turn, and the burn home begins — no permission from the ground needed."],
+          ["cap", "With twenty-four latches the door might hold. Or the gap might tear it open on re-entry. No one in the room could say which.", "right"]
+        ] }
+    ] },
+
+    /* only if Mara followed the order in Chapter 4 */
+    { clock: "LIVE · 14:48 CST", when: is("truth", "waited"), panels: [
+      { w: 3, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "30% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_neutral", x: 0, h: 72 }],
+        text: [["radio", "ELENA", "Are you going to tell me the truth this time?", "r"]] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "70% 60%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_crying", x: 26, h: 72, flip: true }],
+        text: [["say", "r", "Yes. I should have before. I'm sorry. I'll never not tell you again."]] },
+      { w: 6, h: "short", bg: "ORBITAL_OBSERVATORY", pos: "60% 30%", dark: true,
+        text: [["radio", "ELENA", "Then tell me what you really think.", "m"]] }
+    ] },
+
+    { clock: "LIVE · 14:52 CST", panels: [
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "60% 50%",
+        figs: [
+          { c: "Mara", p: "body/training_torso_seated_at_computer", x: 0, h: 62 },
+          { c: "Margaret", p: "body/standing_arms_crossed", x: 66, h: 72, flip: true }
+        ],
+        text: [["say", "r", "CAPCOM. We need her to follow procedure. Tell her."]] },
+      { w: 6, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "50% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_neutral", x: 52, h: 72, flip: true }],
+        text: [
+          ["radio", "ELENA", function (s) {
+            return F(s).courage === "admitted"
+              ? "You told me once you were terrified — and then you climbed into that jet anyway. Remember?"
+              : "You never admit you're scared. So I'll do it for both of us.";
+          }, "l"],
+          ["radio", "ELENA", "I'm terrified, Mara.", "l"]
+        ] }
+    ] },
+
+    { clock: "LIVE · 14:53 CST", panels: [
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "40% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_neutral", x: 4, h: 70 }],
+        text: [
+          ["cap", "All her life, Mara had believed that being good at something meant knowing the right answer.", "right"],
+          ["cap", "Today there was no right answer. Only someone she loved, asking for her voice.", "right"]
+        ] },
+      /* only if Mara hid her fear in Chapter 1: the page Elena left in her locker */
+      { w: 6, h: "short", black: true, when: is("courage", "hidden"),
+        props: [{ o: "red_notebook", x: 6, y: 14, w: 18, r: -8 }],
+        text: [["cap", "In her wallet: a torn red page, seven years old.", "right"]] }
+    ] },
+
+    { choice: {
+        id: "CHOICE_05_FINAL",
+        prompt: "Elena's hand is on the key. The whole room is listening. What does Mara say?",
+        options: [
+          { key: "C5_A", text: "“It's your call. Whatever you choose, I'm here.”", set: { final: "her_call" } },
+          { key: "C5_B", text: "“Follow procedure. Reopen the latches.”", set: { final: "procedure" } },
+          { key: "C5_C", text: "Say what she has never said out loud, on the open loop. Then back her.", set: { final: "open_loop" } }
+        ]
+      } },
+
+    /* =====================================================
+       ENDING A — THE COLOUR BLUE   (ending_a.txt)
+       ===================================================== */
+    { clock: "LIVE · 15:02 CST", when: is("final", "her_call"), panels: [
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_determined", x: 0, h: 72 }],
+        text: [["say", "r", "It's your call, Elena. Not mine. Not Flight's. Whatever you choose, I'm here.", "tail-l"]] },
+      { w: 3, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "50% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_determined", x: 26, h: 72, flip: true }],
+        text: [["radio", "ELENA", "Then I'm bringing him home.", "l"]] },
+      { w: 6, h: "short", black: true,
+        props: [{ o: "emergency_override_key", x: 40, y: 10, w: 20, r: 30 }],
+        sfx: [{ t: "CLICK", x: 64, y: 30, s: 52, r: -8 }] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "50% 40%",
+        figs: [{ c: "Margaret", p: "body/torso_arms_crossed", x: 60, h: 62, flip: true }],
+        text: [
+          ["radio", "ELENA", "Houston, Asteria. Deorbit burn started. My decision. Mine. Whatever happens after, that's on me.", "l"],
+          ["say", "r", "Then we support it. All stations: she's coming home. Let's get her down."]
+        ] }
+    ] },
+    { clock: "LIVE · 15:40 CST", when: is("final", "her_call"), panels: [
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "50% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_neutral", x: 4, h: 72 }],
+        text: [
+          ["radio", "ELENA", "Mara. If I don't— tell Pippa I wasn't brave. Tell her I was scared and I did it anyway.", "r"],
+          ["radio", "ELENA", function (s) { return F(s).courage === "admitted" ? "Like you, in the back of that jet." : "Like the page I left in your locker."; }, "r"]
+        ] },
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "50% 40%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_crying", x: 2, h: 66 }],
+        doodles: { kind: "star", n: 7, side: "r" },
+        text: [
+          ["say", "r", "Listen to me. When you get down, there's a blue no one else can describe, and I'm the only one who's seen it too.", "tail-l"],
+          ["say", "r", "There's a telescope that needs a better astronomer. A terrible record. A kitchen with your coffee cup in it.", "tail-l"],
+          ["say", "r", "That's what's waiting. Come home to it.", "tail-l"]
+        ] }
+    ] },
+    { clock: "LIVE · 15:46 CST", when: is("final", "her_call"), panels: [
+      { w: 3, h: "short", black: true, text: [["radio", "ELENA", "Does she know?", "m"]] },
+      { w: 3, h: "short", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_smiling", x: 30, h: 100, flip: true }],
+        text: [["say", "l", "She knows."]] },
+      { w: 6, h: "short", black: true, text: [["big", "COMMS LOSS"]] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "50% 20%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_crying", x: 2, h: 72 }],
+        text: [
+          ["cap", "Blackout should last twelve minutes.", "right"],
+          ["say", "l", "Asteria, Houston. Asteria, Houston. | ...Elena."],
+          ["cap", "Sixteen minutes. Seventeen.", "right"]
+        ] }
+    ] },
+    { clock: "LIVE · 16:01 CST", when: is("final", "her_call"), panels: [
+      { w: 6, h: "tall", black: true,
+        doodles: { kind: "star", n: 8 },
+        text: [
+          ["cap", "And then, somewhere under the fear, Mara felt something she didn't expect.", "center"],
+          ["cap", "Not hope. Gratitude.", "center"],
+          ["cap", function (s) { return "For " + years(s) + " years, she had been allowed to love her."; }, "center"],
+          ["cap", "She had not asked for too much.", "center"]
+        ] },
+      { w: 6, h: "tall", black: true,
+        figs: [{ c: "Elena", p: "faces/training_smiling", x: 54, h: 72, flip: true }],
+        sfx: [{ t: "kssshh", x: 4, y: 70, s: 34, r: -6 }],
+        text: [
+          ["cap", "Through the static: the orbiter is out of the fire, gliding over California."],
+          ["radio", "ELENA", function (s) {
+          return F(s).truth === "told"
+            ? "...Houston, Asteria. Thomas is breathing. Wheels down at Edwards in nine minutes."
+            : "...Houston. You said you'd tell me the truth. Here's mine: I'm alive. Thomas is alive. Edwards in nine.";
+        }, "l"]
+        ] }
+    ] },
+    { clock: "LIVE · 16:11 CST", banner: "After landing · Edwards Air Force Base", when: is("final", "her_call"), panels: [
+      { w: 6, h: "short", bg: "MISSION_CONTROL", pos: "50% 40%",
+        sfx: [{ t: "YEAHHH!!", x: 20, y: 22, s: 64, r: -6 }],
+        text: [["cap", "Wheels down. Every console in the room lights up at once.", "right"]] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%",
+        figs: [{ c: "Mara", p: "faces/training_smiling", x: 0, h: 74 }],
+        doodles: { kind: "star", n: 4, side: "r" },
+        text: [["say", "r", "...Hi.", "tail-l"]] },
+      { w: 3, h: "tall", bg: "LAUNCH_FACILITY", pos: "60% 40%",
+        figs: [{ c: "Elena", p: "faces/training_smiling", x: 26, h: 74, flip: true }],
+        doodles: { kind: "star", n: 4, side: "l" },
+        text: [["cap", "On the runway, the hatch open to the desert air."], ["radio", "ELENA", "Hi.", "l"]] }
+    ] },
+    { era: "past", year: "Spring 1992", banner: "Four months later", when: is("final", "her_call"), panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "40% 60%",
+        figs: [
+          { c: "Mara", p: "body/civilian_standing", x: 8, h: 66 },
+          { c: "Pippa", p: "body/teen_standing", x: 38, h: 66 },
+          { c: "Elena", p: "body/civilian_standing", x: 66, h: 66, flip: true }
+        ],
+        text: [
+          ["cap", "Elena was grounded for a year for disobeying Flight. Margaret signed the letter herself — then took them both to dinner."],
+          ["cap", "Thomas came to dinner too, once he could walk. Pippa's white sneakers live by the door now.", "right"]
+        ] },
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "30% 40%",
+        figs: [{ c: "Elena", p: "body/civilian_standing", h: 262, b: -168, x: 0 }],
+        text: [["say", "l", function (s) { return F(s).warning === "broke_up" ? "You did try to leave me, you know." : "We said after the mission."; }]] },
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "70% 40%",
+        figs: [{ c: "Mara", p: "body/civilian_standing", h: 262, b: -168, x: 26, flip: true }],
+        text: [["say", "r", function (s) { return F(s).warning === "broke_up" ? "And you called from a payphone." : "It's after."; }]] }
+    ] },
+    { era: "past", year: "Spring 1992", when: is("final", "her_call"), panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "30% 40%", dark: true,
+        figs: [
+          { c: "Mara", p: "body/civilian_standing", x: 10, h: 62 },
+          { c: "Elena", p: "body/civilian_standing", x: 56, h: 62, flip: true }
+        ],
+        doodles: { kind: "star", n: 9 },
+        text: [
+          ["cap", "Hercules was upside down, as usual."],
+          ["cap", "He didn't seem to mind.", "right"]
+        ] }
+    ] },
+
+    /* =====================================================
+       ENDING B — THE WEIGHT OF PROCEDURE   (ending_b.txt)
+       ===================================================== */
+    { clock: "LIVE · 15:02 CST", when: is("final", "procedure"), panels: [
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_worried", x: 0, h: 72 }],
+        text: [["say", "r", "Elena. Follow procedure. Reopen the latches, close them in sequence. We land on the next window.", "tail-l"]] },
+      { w: 3, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "50% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_neutral", x: 26, h: 72, flip: true }],
+        text: [["radio", "ELENA", "...Is that you? Or is that Flight?", "l"]] },
+      { w: 6, h: "short", bg: "MISSION_CONTROL", pos: "50% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_crying", x: 3, h: 100 }],
+        text: [["say", "r", "It's both.", "tail-l"]] },
+      { w: 6, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "70% 50%", dark: true,
+        figs: [{ c: "Elena", p: "body/suited_standing", x: 56, h: 70, flip: true }],
+        text: [["radio", "ELENA", "Copy, Houston. Going back out.", "l"]] }
+    ] },
+    { clock: "LIVE · 19:10 CST", when: is("final", "procedure"), panels: [
+      { w: 2, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "35% 50%", text: [["cap", "15:30"]] },
+      { w: 2, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "35% 50%", dark: true, text: [["cap", "17:20"]] },
+      { w: 2, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "35% 50%", text: [["cap", "19:10"]] },
+      { w: 6, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "60% 50%",
+        text: [
+          ["cap", "Three hours and forty minutes."],
+          ["cap", "Every latch closed. The door pulled true.", "right"]
+        ] }
+    ] },
+    { clock: "LIVE · 21:52 CST", when: is("final", "procedure"), panels: [
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "20% 60%", dark: true,
+        figs: [{ c: "Samuel", p: "faces/worried_headset", x: 2, h: 66 }],
+        text: [
+          ["cap", "At 21:52, ninety minutes before the landing window, Thomas Reed stopped breathing.", "right"],
+          ["cap", "Elena held his hand. Mara stayed on the loop with her the whole time.", "right"],
+          ["cap", "It was not enough.", "right"]
+        ] },
+      { w: 6, h: "short", black: true }
+    ] },
+    { era: "past", year: "January 1992", banner: "Three weeks later", when: is("final", "procedure"), panels: [
+      { w: 6, h: "xtall", bg: "HOSPITAL_ROOM", pos: "50% 50%",
+        figs: [
+          { c: "Mara", p: "body/civilian_torso_seated", x: 2, h: 56 },
+          { c: "Elena", p: "body/civilian_standing", h: 262, b: -168, x: 54, flip: true }
+        ],
+        text: [
+          ["say", "r", "The board says we did everything right."],
+          ["say", "l", "We did."],
+          ["say", "r", "Then why does it feel like this?"]
+        ] },
+      { w: 6, h: "tall", bg: "HOSPITAL_ROOM", pos: "80% 50%",
+        figs: [{ c: "Mara", p: "body/civilian_standing", h: 262, b: -168, x: 4 }],
+        text: [
+          ["say", "r", function (s) {
+            return F(s).warning === "told"
+              ? "I don't know. But we said we'd decide things together. So we'll carry this together."
+              : "I don't know. I tried to make the safe choice for you once. I keep doing it. I'm sorry.";
+          }, "tail-l"]
+        ] },
+      { w: 6, h: "short",
+        doodles: { kind: "leaf", n: 4 },
+        text: [
+          ["cap", "Procedure had brought the orbiter home whole. It had not been built to bring everyone home.", "center"],
+          ["cap", "Elena never flew again. On clear nights, she still asked Mara for the names of the faint ones.", "center"]
+        ] }
+    ] },
+
+    /* =====================================================
+       ENDING C — A DIFFERENT KIND OF COURAGE   (ending_c.txt)
+       ===================================================== */
+    { clock: "LIVE · 15:02 CST", when: is("final", "open_loop"), panels: [
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "50% 40%",
+        figs: [
+          { c: "Mara", p: "body/training_standing_hands_in_pockets", x: 10, h: 70 },
+          { c: "Margaret", p: "body/standing_arms_crossed", x: 64, h: 66, flip: true }
+        ],
+        text: [
+          ["cap", "Mara stands up. The whole room turns. Margaret doesn't stop her."],
+          ["say", "l", "Elena. Everyone on this loop is about to hear this, and I don't care."]
+        ] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "50% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_determined", x: 4, h: 72 }],
+        doodles: { kind: "star", n: 6, side: "r" },
+        text: [["say", "r", "I love you. I have since a telescope and an upside-down man made of stars.", "tail-l"]] }
+    ] },
+    { clock: "LIVE · 15:03 CST", when: is("final", "open_loop"), panels: [
+      { w: 3, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "40% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_crying", x: 0, h: 72 }],
+        text: [["radio", "ELENA", "You picked *now*?", "r"]] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "70% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_smiling", x: 26, h: 72, flip: true }],
+        text: [["say", "r", "I'm scared. I'm doing it anyway."]] },
+      { w: 6, h: "short", bg: "MISSION_CONTROL", pos: "50% 30%", dark: true,
+        text: [["say", "m", "Now turn the key. Bring Thomas home. | Bring yourself home to me."]] },
+      { w: 6, h: "short", black: true,
+        props: [{ o: "emergency_override_key", x: 40, y: 10, w: 20, r: 30 }],
+        sfx: [{ t: "CLICK", x: 64, y: 30, s: 52, r: -8 }] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "50% 40%",
+        figs: [{ c: "Margaret", p: "body/torso_arms_crossed", x: 60, h: 62, flip: true }],
+        text: [["say", "r", "You heard CAPCOM. All stations: support the burn."]] }
+    ] },
+    { clock: "LIVE · 15:58 CST", when: is("final", "open_loop"), panels: [
+      { w: 6, h: "short", black: true, text: [["big", "COMMS LOSS"]] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "40% 70%", dark: true,
+        figs: [{ c: "Mara", p: "body/training_torso_seated_at_computer", x: 2, h: 62 }],
+        text: [
+          ["cap", "Blackout ran three minutes long. Nobody left.", "right"],
+          ["cap", "Nobody looked at Mara like a stranger. Someone put a fresh coffee by her hand.", "right"]
+        ] },
+      { w: 6, h: "tall", black: true,
+        figs: [{ c: "Elena", p: "faces/training_smiling", x: 54, h: 72, flip: true }],
+        sfx: [{ t: "kssshh", x: 4, y: 70, s: 34, r: -6 }],
+        doodles: { kind: "star", n: 5, side: "l" },
+        text: [["cap", "Through the static: the orbiter is out of the fire, gliding over California."], ["radio", "ELENA", function (s) {
+          return F(s).truth === "told"
+            ? "...Houston. You never once lied to me today. Edwards in nine. Thomas is with me."
+            : "...Houston. You finally said it. Edwards in nine. Thomas is with me.";
+        }, "l"]] }
+    ] },
+    { era: "past", year: "February 1992", banner: "Six weeks after landing", when: is("final", "open_loop"), panels: [
+      { w: 6, h: "xtall", bg: "MARA_OFFICE", pos: "60% 50%",
+        figs: [
+          { c: "Mara", p: "body/civilian_torso_seated", x: 2, h: 56 },
+          { c: "Margaret", p: "body/standing_holding_laptop_in_one_hand", x: 62, h: 66, flip: true }
+        ],
+        text: [
+          ["say", "r", "The review board has questions about your clearance."],
+          ["say", "l", "I know."],
+          ["say", "r", "I told them I'd trust no one else's voice on that loop. They may not listen."]
+        ] },
+      { w: 6, h: "short", bg: "MARA_OFFICE", pos: "80% 40%",
+        figs: [{ c: "Margaret", p: "faces/neutral", x: 70, h: 100, flip: true }],
+        text: [["say", "l", "For what it's worth — it took me thirty years to be that brave about anything.", "tail-r"]] }
+    ] },
+    { era: "past", year: "February 1992", when: is("final", "open_loop"), panels: [
+      { w: 6, h: "xtall", bg: "HOSPITAL_ROOM", pos: "90% 50%",
+        figs: [
+          { c: "Elena", p: "body/civilian_standing", x: 12, h: 64 },
+          { c: "Mara", p: "body/civilian_standing", x: 52, h: 64, flip: true }
+        ],
+        doodles: { kind: "leaf", n: 6 },
+        text: [
+          ["cap", "Leaving Thomas's hospital room. In daylight. Holding hands."],
+          ["say", "l", function (s) { return F(s).warning === "broke_up" ? "No more leaving me to keep me safe." : "We said after the mission."; }],
+          ["say", "r", "It's after."]
+        ] },
+      { w: 6, h: "short",
+        doodles: { kind: "leaf", n: 4 },
+        text: [
+          ["cap", "They might lose everything they had worked for. They had decided, together, that it was worth being seen.", "center"],
+          ["cap", "Courage, Elena's father said, is being scared and going anyway. Love turned out to be much the same.", "center"]
+        ] }
+    ] }
+  ],
+
+  end: function (s) {
+    var f = F(s);
+    var titles = { her_call: "The Colour Blue", procedure: "The Weight of Procedure", open_loop: "A Different Kind of Courage" };
+    var path = [
+      f.courage === "admitted" ? "admitted she was scared" : "hid her fear",
+      f.together === "1986" ? "kissed Elena at the door" : "asked Elena to wait",
+      f.warning === "broke_up" ? "tried to leave to protect her" : "told her about the warning",
+      f.truth === "told" ? "told her the truth about James" : "followed the order",
+      { her_call: "let Elena make the call", procedure: "chose procedure", open_loop: "said it on the open loop" }[f.final]
+    ];
+    return {
+      title: "Ending: " + (titles[f.final] || "The End"),
+      text: "Mara " + path.join(", ") + ".",
+      recap: "There are three endings, and every earlier choice changes lines along the way. Go back to any choice, or start over from the cover.",
+      href: "index.html",
+      label: "back to the cover"
+    };
+  }
+});
+</script>
+</body>
+</html>

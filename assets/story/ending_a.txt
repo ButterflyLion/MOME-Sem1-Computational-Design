@@ -1,0 +1,72 @@
+[SECTION] ID: ENDING_A TITLE: THE COLOUR BLUE ENDING_TYPE: HOPEFUL (THE
+BOOK'S ENDING) CONDITION: final == her_call
+
+[SCENE] ID: EA_S01_KEY LOCATION: ORBITAL_OBSERVATORY TIME: 15:02
+
+[PANEL 1] VISUAL: Mara, steady. [DIALOGUE:MARA] (radio) It's your call,
+Elena. Not mine, not Flight's. Whatever you choose, I'm here.
+[DIALOGUE:ELENA] (radio) Then I'm bringing him home.
+
+[PANEL 2] VISUAL: Close-up. Elena's hand turns the key. [SFX] CLICK.
+[DIALOGUE:ELENA] (radio) Houston, Asteria. Deorbit burn started. My
+decision. Mine. Whatever happens after, that's on me.
+
+[PANEL 3] VISUAL: Margaret, eyes closed for a second, then to the room.
+[DIALOGUE:MARGARET] Then we support it. All stations, she's coming home.
+Let's get her down.
+
+[SCENE] ID: EA_S02_BEFORE_BLACKOUT LOCATION: MISSION_CONTROL TIME: 15:40
+
+[PANEL 1] VISUAL: Mara at the console, the only lit face.
+[DIALOGUE:ELENA] (radio) Mara. If I don't— tell Pippa I wasn't brave. Tell
+her I was scared and I did it anyway. [DIALOGUE:ELENA] (radio, condition:
+courage == admitted) Like you, in the back of that jet. [DIALOGUE:ELENA] (radio,
+condition: courage == hidden) Like the page I left in your locker.
+
+[PANEL 2] VISUAL: Mara speaking fast and soft, star doodles.
+[DIALOGUE:MARA] (radio) Listen to me. When you get down, there's a blue no
+one else can describe and I'm the only one who's seen it too.
+[DIALOGUE:MARA] (radio) There's a telescope that needs a better
+astronomer. There's a terrible record. There's a kitchen with your coffee
+cup in it. That's what's waiting. Come home to it.
+[DIALOGUE:ELENA] (radio) Does she know? [DIALOGUE:MARA] (radio) She knows.
+
+[PANEL 3] VISUAL: The screen: COMMS LOSS — ENTRY PLASMA. [NARRATOR]
+Blackout should last twelve minutes.
+
+[SCENE] ID: EA_S03_SILENCE LOCATION: MISSION_CONTROL TIME: 15:58
+
+[PANEL 1] VISUAL: Sixteen minutes. Mara standing, both hands on the
+headset. [DIALOGUE:MARA] Asteria, Houston. Asteria, Houston. Elena.
+[NARRATOR] Sixteen minutes. Seventeen.
+
+[PANEL 2] VISUAL: Mara alone in a pool of light. [NARRATOR] And then,
+somewhere under the fear, Mara felt something she did not expect. Not
+hope. Gratitude. [NARRATOR, condition together == 1986] For five years.
+[NARRATOR, condition together == 1987] For four years. She had been
+allowed to love her for that long. She had not asked for too much.
+
+[PANEL 3] VISUAL: Static, then a voice. [DIALOGUE:ELENA] (radio, condition
+truth == told) ...Houston, Asteria. Thomas is breathing. Wheels down at
+Edwards in nine minutes. [DIALOGUE:ELENA] (radio, condition truth ==
+waited) ...Houston. You said you'd tell me the truth. Here's mine: I'm
+alive. Thomas is alive. Edwards in nine. [SFX] The room erupts.
+
+[PANEL 4] VISUAL: Close-up. Mara, crying and laughing. [DIALOGUE:MARA]
+(radio) ...Hi. [DIALOGUE:ELENA] (radio) Hi.
+
+[SCENE] ID: EA_S04_AFTER LOCATION: MARA_APARTMENT TIME: SPRING 1992
+
+[PANEL 1] VISUAL: The apartment. Telescope. Record player. A thirteen-year-
+old's sneakers by the door. Elena on the floor flipping records, Mara on the
+sofa. [NARRATOR] Elena was grounded for a year for disobeying Flight.
+Margaret signed the letter, then took them both to dinner.
+[DIALOGUE:ELENA, condition warning == broke_up] You did try to leave me.
+[DIALOGUE:MARA] And you called from a payphone. [DIALOGUE:ELENA,
+condition warning == told] We said after the mission. It's after.
+[DIALOGUE:MARA] It's after.
+
+[PANEL 2] VISUAL: Both at the window, looking up. [NARRATOR] Hercules was
+upside down, as usual. He didn't seem to mind.
+
+[END]

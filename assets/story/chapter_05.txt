@@ -1,0 +1,55 @@
+[SECTION] ID: CHAPTER_05 TITLE: THE COLOUR OF HOME TIMELINE: DECEMBER 29
+1991, 14:45–16:30 PURPOSE: Every earlier choice comes back. Elena wants to
+start the burn home now. Mission Control wants procedure. Mara is the only
+voice Elena will listen to. Then the final choice and the three endings.
+
+[SCENE] ID: C05_S01_CABIN LOCATION: ORBITAL_OBSERVATORY TIME: 14:45
+
+[PANEL 1] VISUAL: Elena back inside, helmet off, hair floating. Thomas
+strapped into a seat, grey and unconscious. She holds his wrist.
+[DIALOGUE:ELENA] (radio) His pulse is thready. He's not going to make
+twelve hours, Mara. You know he isn't.
+
+[SCENE] ID: C05_S01B_TRUST CONDITION: truth == waited [PANEL] VISUAL:
+Elena looking straight into the cabin camera. [DIALOGUE:ELENA] (radio)
+Are you going to tell me the truth this time? [DIALOGUE:MARA] (radio) Yes.
+I should have before. I'm sorry. I'll never not tell you again.
+[DIALOGUE:ELENA] (radio) Then tell me what you really think.
+
+[PANEL 2] VISUAL: Close-up: the red safety cover and the metal key. Label:
+BACKUP CONTROL. [NARRATOR] One turn, and the burn home begins — no
+permission from the ground needed. [NARRATOR] With twenty-four latches, the door might hold. Or
+the gap might tear it open at re-entry. No one in the room could say which.
+
+[PANEL 3] VISUAL: Mission Control. Margaret beside Mara. [DIALOGUE:MARGARET]
+CAPCOM, we need her to follow procedure. Tell her.
+
+[SCENE] ID: C05_S02_COURAGE LOCATION: ORBITAL_OBSERVATORY TIME: 14:52
+
+[PANEL 1 — CONDITION courage == admitted] VISUAL: Elena, a small smile.
+[DIALOGUE:ELENA] (radio) You told me once you were terrified, and then you
+climbed into that jet anyway. Remember? I'm terrified, Mara.
+
+[PANEL 1 — CONDITION courage == hidden] VISUAL: Elena, a small smile.
+[DIALOGUE:ELENA] (radio) You never admit you're scared. So I'll do it for
+both of us. I'm terrified, Mara.
+
+[PANEL 2] VISUAL: Mara's hand over the mic. Her watch. Her other hand
+holding a folded, worn paper (if courage == hidden: the notebook page).
+[NARRATOR] All her life Mara had believed being good at something meant
+knowing the right answer. Today there was no right answer. Only someone
+she loved, asking for her voice.
+
+[CHOICE] ID: CHOICE_05_FINAL PROMPT: Elena's hand is on the key. The whole
+room is listening. What does Mara say?
+
+[OPTION] ID: C5_A TEXT: "It's your call. Whatever you choose, I'm here."
+EFFECT: Set final = her_call. NEXT: ENDING_A
+
+[OPTION] ID: C5_B TEXT: "Follow procedure. Reopen the latches." EFFECT:
+Set final = procedure. NEXT: ENDING_B
+
+[OPTION] ID: C5_C TEXT: Say what she's never said out loud, on the open
+loop. Then back her. EFFECT: Set final = open_loop. NEXT: ENDING_C
+
+[END]

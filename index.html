@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Between Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/comic.css?v=9">
+<style>
+  /* ---------- cover ---------- */
+  .cover {
+    position: relative;
+    max-width: 880px;
+    margin: 18px auto 40px;
+    padding: 0 16px;
+  }
+  .cover .page { padding: 34px 28px 40px; text-align: center; overflow: hidden; }
+  .cover h1 {
+    font-family: var(--scribble);
+    font-weight: 700;
+    font-size: clamp(46px, 9vw, 86px);
+    line-height: .9;
+    margin: 6px 0 10px;
+    letter-spacing: .01em;
+  }
+  .cover .tag { font-size: 20px; margin: 0 0 4px; }
+  .cover .inspired { font-size: 15px; color: var(--ink-soft); margin: 0 0 22px; }
+
+  .cover-art {
+    position: relative;
+    height: 330px;
+    margin: 0 auto 22px;
+    max-width: 640px;
+    border: var(--border) solid var(--ink);
+    border-radius: 3px 5px 2px 4px;
+    overflow: hidden;
+    background: #fbfaf6;
+  }
+  .cover-art .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05) brightness(1.2); }
+  .cover-art .wash { position: absolute; inset: 0; background: rgba(250,249,244,.35); }
+  .cover-art .fig { height: 96%; }
+  .cover-art .doodle { width: 30px; }
+
+  .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 26px; }
+
+  .chapters { list-style: none; padding: 0; margin: 0 auto; max-width: 520px; text-align: left; }
+  .chapters li { display: flex; align-items: baseline; gap: 10px; padding: 8px 2px; border-bottom: 1.5px dashed #bdb7a8; font-size: 19px; }
+  .chapters li:last-child { border-bottom: 0; }
+  .chapters .num { font-family: var(--scribble); font-weight: 700; font-size: 24px; width: 34px; flex: none; }
+  .chapters .name { flex: 1; }
+  .chapters .when { font-size: 15px; color: var(--ink-soft); }
+  .chapters a { color: var(--ink); }
+  .chapters li.locked { color: #a39d90; }
+  .chapters li.locked .num::after { content: ""; }
+
+  .how { font-size: 15px; color: var(--ink-soft); max-width: 520px; margin: 22px auto 0; }
+
+  .hidden { display: none !important; }
+  @media (max-width: 680px) {
+    .cover-art { height: 250px; }
+    .cover .page { padding: 22px 14px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="cover" id="cover">
+  <div class="page">
+    <p class="tag">a choose-your-path comic</p>
+    <h1>The Quiet<br>Between Stars</h1>
+    <p class="inspired">an original story inspired by <i>Atmosphere</i> by Taylor Jenkins Reid</p>
+
+    <div class="cover-art" aria-hidden="true">
+      <img class="bg" src="assets/backgrounds/MARA_APARTMENT.png" alt="">
+      <div class="wash"></div>
+      <img class="fig" src="assets/characters/Mara/faces/training_smiling.png" alt="" style="left:2%">
+      <img class="fig flip" src="assets/characters/Elena/faces/training_smiling.png" alt="" style="left:50%">
+      <img class="doodle" src="assets/objects/stars/star_1.png" alt="" style="left:44%;top:8%;--r:-12deg">
+      <img class="doodle" src="assets/objects/stars/star_4.png" alt="" style="left:49%;top:30%;--r:18deg;width:22px;animation-delay:-2s">
+      <img class="doodle" src="assets/objects/stars/star_2.png" alt="" style="left:40%;top:52%;--r:4deg;width:24px;animation-delay:-4s">
+      <img class="doodle" src="assets/objects/stars/star_6.png" alt="" style="left:92%;top:10%;--r:30deg;width:22px;animation-delay:-1s">
+      <img class="doodle" src="assets/objects/stars/star_3.png" alt="" style="left:3%;top:9%;--r:-25deg;width:24px;animation-delay:-3s">
+    </div>
+
+    <div class="menu">
+      <button class="btn primary" id="btn-begin">begin the story</button>
+      <a class="btn hidden" id="btn-continue" href="#">continue</a>
+    </div>
+
+    <ol class="chapters" id="chapter-list"></ol>
+
+    <p class="how">Use the buttons or ← → keys to turn pages. Every chapter ends with a choice, and your choices change what happens later — down to the last line.</p>
+    <p class="how"><a href="#" id="btn-reset" style="color:inherit">start over (forget my choices)</a></p>
+  </div>
+</div>
+
+<!-- ===================== PROLOGUE READER ===================== -->
+<header class="topbar hidden" id="topbar">
+  <a href="index.html" id="back-cover">&larr; cover</a>
+  <div class="chapter-name">Prologue · December 29, 1991</div>
+  <span style="width:60px"></span>
+</header>
+<main class="book hidden" id="comic"></main>
+
+<script src="engine/comic.js?v=11"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CHAPTERS = [
+    { n: "P", name: "Prologue", when: "Dec 29, 1991", href: "index.html?play=1", need: 0 },
+    { n: "1", name: "The Call", when: "1984", href: "chapter_01.html", need: 1 },
+    { n: "2", name: "Star-stuff", when: "1985–1986", href: "chapter_02.html", need: 2 },
+    { n: "3", name: "The Things We Hide", when: "1987–1991", href: "chapter_03.html", need: 3 },
+    { n: "4", name: "The Loop", when: "Dec 29, 1991", href: "chapter_04.html", need: 4 },
+    { n: "5", name: "The Colour of Home", when: "Dec 29, 1991", href: "chapter_05.html", need: 5 }
+  ];
+
+  /* ---------------- PROLOGUE DATA (story/prologue.txt) ---------------- */
+  var PROLOGUE = {
+    id: "prologue",
+    title: "Prologue",
+    year: "DEC 29 1991",
+    era: "present",
+    unlocks: 1,
+    nextHref: "chapter_01.html",
+    nextLabel: "Chapter One: The Call",
+    pages: [
+      /* ---- page 1: the console ---- */
+      { clock: "LIVE · 08:52 CST", panels: [
+        { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "50% 30%",
+          text: [
+            ["cap", "Mara Ellison gets to Mission Control early. She always does."],
+            ["cap", "Today she's CAPCOM: the only person on Earth who talks to the crew.", "right"],
+            ["cap", "She has been to space herself. Now her friends are up there."]
+          ] },
+        { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "80% 40%", zoom: 1.2,
+          figs: [{ c: "Margaret", p: "body/torso_arms_crossed", x: 12, h: 62 }],
+          text: [
+            ["say", "r", "CAPCOM, the bay latches are still jammed. Varga and Park are going out to crank them open by hand."]
+          ] },
+        { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "20% 80%", zoom: 1.3,
+          figs: [{ c: "Mara", p: "body/training_torso_seated_at_computer", x: 18, h: 74, flip: true }],
+          text: [
+            ["say", "l", "Copy, Flight. I'll talk them through it."],
+            ["cap", "She is not afraid. | That comes later.", "right"]
+          ] }
+      ] },
+
+      /* ---- page 2: the spacewalk ---- */
+      { clock: "LIVE · 10:31 CST", panels: [
+        { w: 6, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "60% 50%",
+          // the spare gloves lift off the deck and drift away: no gravity up here
+          props: [{ o: "floating_gloves", x: 15.7, y: 76, w: 11.2, drift: { dx: 950, dy: -320, rot: 55, dur: 20, delay: 1.5 } }],
+          text: [
+            ["cap", "10:31. Two hundred miles up."],
+            ["radio", "ELENA", "Last latch is free, Houston. LANTERN is all yours.", "l"],
+            ["radio", "MARA", "Nice work, Elena. Head back to the airlock.", "r"]
+          ] },
+        { w: 3, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "100% 50%", dark: true,
+          figs: [{ c: "James", p: "faces/suited_helmet_on", x: 4, h: 64 }],
+          text: [
+            ["radio", "JAMES", "Leave the hatch open a minute? I want to watch her fly.", "r"]
+          ] },
+        { w: 3, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "90% 30%", dark: true,
+          figs: [{ c: "Elena", p: "faces/suited_with_helmet", x: 30, h: 64, flip: true }],
+          text: [
+            ["radio", "ELENA", "Thirty seconds. Then we close it.", "l"],
+            ["cap", "In Houston, Mara frowns. That isn't procedure."]
+          ] },
+        { w: 6, h: "short", black: true,
+          sfx: [{ t: "KRAK—", x: 34, y: 18, s: 92, r: -6 }] }
+      ] },
+
+      /* ---- page 3: the silence ---- */
+      { clock: "LIVE · 10:34 CST", panels: [
+        { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "70% 30%", dark: true,
+          figs: [{ c: "Margaret", p: "body/standing_working_on_tablet", x: 40, h: 76, flip: true }],
+          text: [["shout", "r", "Cabin pressure is dropping!"]],
+          sfx: [{ t: "BEEP BEEP BEEP", x: 4, y: 60, s: 28, r: -10 }] },
+        { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+          figs: [{ c: "Mara", p: "faces/training_worried", x: 0, h: 82 }],
+          text: [["say", "r", "Asteria, Houston. | Elena, do you copy?"]] },
+        { w: 6, h: "short", black: true,
+          text: [
+            ["cap", "Silence."],
+            ["cap", "For eleven minutes, silence.", "center"]
+          ] },
+        { w: 6, h: "short", black: true,
+          text: [["radio", "ELENA", "Houston... | I think it's just me up here.", "m"]] }
+      ] },
+
+      /* ---- page 4: the turn ---- */
+      { clock: "LIVE · 10:45 CST", panels: [
+        { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "50% 30%", blur: true,
+          figs: [{ c: "Mara", p: "faces/training_neutral", x: 24, h: 96 }],
+          doodles: { kind: "star", n: 4, side: "r" },
+          bottom: true,
+          text: [
+            ["cap", "There are moments when the whole world goes quiet."],
+            ["cap", "Not because it has stopped moving, but because you finally understand how much you have to lose.", "right"]
+          ] },
+        { w: 6, h: "short", black: true,
+          text: [["big", "Seven years earlier"]] }
+      ] }
+    ],
+    end: function () {
+      return {
+        title: "Seven years earlier…",
+        text: "Before the headset, before the loop — there was a phone call, a hangar, and a pilot with a red notebook.",
+        href: "chapter_01.html",
+        label: "Chapter One: The Call"
+      };
+    }
+  };
+
+  /* ---------------- cover logic ---------------- */
+  var state = Comic.state();
+  var reached = state.reached || 0;
+
+  var list = document.getElementById("chapter-list");
+  CHAPTERS.forEach(function (c) {
+    var li = document.createElement("li");
+    var open = reached >= c.need;
+    if (!open) li.className = "locked";
+    li.innerHTML = '<span class="num">' + c.n + '</span><span class="name">' +
+      (open ? '<a href="' + (c.n === "P" ? "#" : Comic.link(c.href, state)) + '" data-ch="' + c.n + '">' + c.name + "</a>" : c.name) +
+      '</span><span class="when">' + (open ? c.when : "locked") + "</span>";
+    list.appendChild(li);
+  });
+  list.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-ch='P']");
+    if (a) { e.preventDefault(); play(); }
+  });
+
+  // Chapter 5 unlocks 6 when an ending is reached: the story is finished
+  var finished = reached > CHAPTERS.length - 1;
+  if (finished) {
+    var done = document.getElementById("btn-continue");
+    done.removeAttribute("href");
+    done.setAttribute("aria-disabled", "true");
+    done.textContent = "finished";
+    done.classList.remove("hidden");
+    document.getElementById("btn-begin").textContent = "restart the story";
+  } else if (reached >= 1) {
+    var cont = document.getElementById("btn-continue");
+    var next = CHAPTERS[Math.min(reached, CHAPTERS.length - 1)];
+    cont.href = Comic.link(next.href, state);
+    cont.textContent = "continue: " + next.name;
+    cont.classList.remove("hidden");
+  }
+
+  function play() {
+    document.getElementById("cover").classList.add("hidden");
+    document.getElementById("topbar").classList.remove("hidden");
+    document.getElementById("comic").classList.remove("hidden");
+    Comic.start(PROLOGUE);
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("btn-begin").onclick = function () {
+    // a fresh story: forget earlier choices
+    Comic.reset();
+    Comic.save(Comic.fresh());
+    play();
+  };
+  document.getElementById("btn-reset").onclick = function (e) {
+    e.preventDefault();
+    if (confirm("Forget all your choices and start again?")) { Comic.reset(); location.href = "index.html"; }
+  };
+
+  if (/[?&]play=1/.test(location.search)) play();
+})();
+</script>
+</body>
+</html>

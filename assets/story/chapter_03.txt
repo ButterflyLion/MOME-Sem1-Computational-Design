@@ -1,0 +1,125 @@
+[SECTION] ID: CHAPTER_03 TITLE: THE THINGS WE HIDE TIMELINE: DEC 29 1991
+FRAME, THEN 1987–1991 PURPOSE: A love that has to live in secret. Mara
+flies, and learns she wants to come home. Pippa needs her. Margaret delivers
+the warning. Everything is put at risk the night before Elena's launch.
+
+[SCENE] ID: C03_FRAME LOCATION: EXTERIOR_SERVICE_PANEL TIME: DEC 29 1991,
+13:15
+
+[PANEL 1] VISUAL: Elena alone outside, tethered, wrench on a latch, Earth
+huge below. [DIALOGUE:ELENA] (radio) Forward latches closed. The right door
+is warped, Mara. There's a gap. A finger's width. [DIALOGUE:MARA] (radio)
+Copy. Count them for me.
+
+[PANEL 2] VISUAL: Small figure against the bay door. [DIALOGUE:ELENA]
+(radio) Twenty-four of thirty-two. The last eight won't move. One gearbox
+is cracked. [DIALOGUE:MARA] (radio) Twenty-four. Good. Breathe. We'll
+think about the eight together.
+
+[SCENE] ID: C03_PATH_B_WAIT CONDITION: together == 1987 LOCATION:
+MARA_APARTMENT TIME: SPRING 1987
+
+[PANEL] VISUAL: The telescope window at night. Mara pointing up; Elena
+beside her. [DIALOGUE:MARA] He's upside down again. [DIALOGUE:ELENA]
+Hercules? [DIALOGUE:MARA] I didn't need a year. I needed to stop being a
+coward. [PANEL] VISUAL: The kiss at the window, star doodles.
+[DIALOGUE:ELENA] You made me wait a whole year. [DIALOGUE:MARA] You said
+forever. I came in way under budget.
+
+[SCENE] ID: C03_S01_SECRET LOCATION: MARA_APARTMENT / TRAINING_HANGAR
+TIME: 1987–1989
+
+[PANEL 1] VISUAL: Montage. Elena arriving at Mara's door after dark.
+Two coffee cups in the morning. At work, they stand two metres apart.
+[NARRATOR] They became very good at a particular kind of distance. Separate
+cars. Separate tables. An invented boyfriend for Elena, called Rick, who
+was always "away on business".
+
+[PANEL 2] VISUAL: James across the hangar, catching Mara's eye, giving a
+tiny nod. [NARRATOR] James never asked. He just stood between them and
+anyone who looked too closely.
+
+[SCENE] ID: C03_S02_FLIGHT LOCATION: LAUNCH_FACILITY / ORBITAL_OBSERVATORY
+TIME: MARCH 1990
+
+[PANEL 1] VISUAL: Mara suited, helmet under arm, at the launch window.
+Elena in civilian clothes on the other side of the glass, hand flat on it
+for one second. [NARRATOR] Mara flew first. Asteria-7. Six days.
+
+[PANEL 2] VISUAL: Mara in the cabin, floating at the window, Earth below.
+[NARRATOR] She was sick for two days. On the fourth, she looked at the
+planet and understood something she hadn't come up here to learn.
+[INTERNAL:MARA] Everyone I love is down there. I don't want to keep leaving
+them.
+
+[SCENE] ID: C03_S03_PIPPA LOCATION: MARA_APARTMENT TIME: NOVEMBER 1991
+
+[PANEL 1] VISUAL: Mara on the phone, upset. [DIALOGUE:CELIA] (phone) I'm
+moving to Geneva with Paul. Pippa can't come, the school there is
+impossible. [DIALOGUE:MARA] She's thirteen, Celia. She's not luggage.
+[DIALOGUE:CELIA] (phone) Then you take her. You always wanted to.
+
+[PANEL 2] VISUAL: Mara at her office desk; Pippa (13) with a suitcase.
+[NARRATOR] Pippa arrived with one suitcase and a box of star charts.
+[NARRATOR] The next morning Mara asked Margaret for a permanent seat in Mission
+Control the next morning. She wanted to be on the ground. She wanted to be
+home every night.
+
+[SCENE] ID: C03_S04_WARNING LOCATION: MARA_OFFICE TIME: DECEMBER 1991
+
+[PANEL 1] VISUAL: Margaret, door closed behind her, standing very
+straight. [DIALOGUE:MARGARET] Your transfer is approved. Mission Control
+requires a higher security clearance. [DIALOGUE:MARGARET] The review asks
+about anything that could be used to pressure you. Anything. It names it,
+Mara. In those words.
+
+[PANEL 2] VISUAL: Close-up on Margaret, a crack in the composure.
+[DIALOGUE:MARGARET] I am not asking you a question. I am telling you what
+they will ask. I would pass that on to anyone you care about. Quietly.
+[NARRATOR] Margaret left. Mara sat until the light changed. Elena went into
+quarantine for Asteria-9 in two days.
+
+[SCENE] ID: C03_S05_LAST_NIGHT LOCATION: MARA_APARTMENT TIME: THE NIGHT
+BEFORE QUARANTINE
+
+[PANEL 1] VISUAL: Elena on the sofa, shoes off, laughing at something. The
+record player. Mara by the window, not laughing. [DIALOGUE:ELENA] ...and
+then Dale swears to Thomas that the simulator is haunted— [INTERNAL:MARA]
+If anyone finds out, she loses Asteria-9. I lose Mission Control. Maybe
+Pippa.
+
+[CHOICE] ID: CHOICE_03_THE_WARNING PROMPT: If anyone finds out, Elena
+loses Asteria-9. Mara loses Mission Control, and maybe Pippa. What does
+Mara do?
+
+[OPTION] ID: C3_A TEXT: End it tonight. Protect her career, even from
+herself. EFFECT: Set warning = broke_up. NEXT: C03_PATH_A
+
+[OPTION] ID: C3_B TEXT: Tell her everything. Decide it together. EFFECT:
+Set warning = told. NEXT: C03_PATH_B
+
+[SCENE] ID: C03_PATH_A CONDITION: warning == broke_up [PANEL] VISUAL: Mara
+says it without turning around. [DIALOGUE:MARA] I think we should stop.
+Before you fly. It's better for you. [DIALOGUE:ELENA] Better for me. Right.
+[PANEL] VISUAL: Door closing. Later: the phone rings. Through the window,
+Elena in the payphone across the street, looking up. [DIALOGUE:ELENA]
+(phone) I'm not letting you decide this for me. If it's you or the
+mission, then the mission can find another pilot. [DIALOGUE:MARA] Come
+back up. [DIALOGUE:ELENA] (phone) Say it properly. [DIALOGUE:MARA] Please
+come back up. [NARRATOR] They agreed to fight about it after the mission.
+They agreed on very little else that night, except that they were not done.
+
+[SCENE] ID: C03_PATH_B CONDITION: warning == told [PANEL] VISUAL: Mara
+sits beside Elena and tells her. Elena listens, very still.
+[DIALOGUE:ELENA] So they can take it all away for this.
+[DIALOGUE:MARA] Yes. [DIALOGUE:ELENA] And you told me anyway. Instead of
+deciding for me. [DIALOGUE:MARA] I nearly didn't. [PANEL] VISUAL: Elena
+lifts the needle onto the record. [DIALOGUE:ELENA] After the mission. We
+work it out after the mission. Together. [DIALOGUE:MARA] After the mission.
+
+[SCENE] ID: C03_END LOCATION: MARA_APARTMENT (DOORWAY) TIME: MORNING
+[PANEL] VISUAL: Elena at the door, bag on shoulder. [DIALOGUE:ELENA] Will
+you be on the loop? [DIALOGUE:MARA] I'll be the voice in your ear. I'll be
+waiting the whole time.
+
+[END]

@@ -1,0 +1,54 @@
+[SECTION] ID: PROLOGUE TITLE: DECEMBER 29, 1991 TIMELINE: 1991, MISSION
+CONTROL, THEN SEVEN YEARS EARLIER PURPOSE: Open on the day everything goes
+wrong, exactly as the book does: from the ground, through a headset. Mara
+is calm, competent, and happy. None of that will last the hour.
+
+[SCENE] ID: PRO_S01_CONSOLE LOCATION: MISSION_CONTROL TIME: 08:52
+
+[PANEL 1] VISUAL: Wide. The dim operations room, monitors glowing. A
+coffee cup and a headset on the CAPCOM console. [NARRATOR] Mara Ellison
+gets to Mission Control early. She always does. [NARRATOR] Today she's
+CAPCOM: the only person on Earth who talks to the crew. [NARRATOR] She has
+been to space herself. Now her friends are up there.
+
+[PANEL 2] VISUAL: Mara settles at the console, putting on the headset.
+[NARRATOR] She is not afraid. That comes later.
+
+[PANEL 3] VISUAL: Margaret behind the controllers, arms crossed, watching
+the main screen. [DIALOGUE:MARGARET] CAPCOM, the bay latches are still
+jammed. Varga and Park are going out to crank them open by hand.
+[DIALOGUE:MARA] Copy, Flight. I'll talk them through it.
+
+[SCENE] ID: PRO_S02_SPACEWALK LOCATION: EXTERIOR_SERVICE_PANEL TIME: 10:31
+
+[PANEL 1] VISUAL: Exterior. Two suited figures in the open payload bay,
+Earth curving below. A pair of spare gloves lifts off the deck and slowly
+drifts out of frame: there is no gravity up here. (Animated in the game:
+assets/objects/floating_gloves.png over EXTERIOR_SERVICE_PANEL_CLEAN.)
+[DIALOGUE:ELENA] (radio) Last latch is free,
+Houston. LANTERN is all yours. [DIALOGUE:MARA] Nice work, Elena. Head back
+to the airlock.
+
+[PANEL 2] VISUAL: James, helmet on, gesturing at the open hatch.
+[DIALOGUE:JAMES] (radio) Leave the hatch open a minute? I want to watch
+her fly. [INTERNAL:MARA] That isn't procedure. [DIALOGUE:ELENA] (radio)
+Thirty seconds. Then we close it.
+
+[PANEL 3] VISUAL: White flash. Silhouettes of debris. [SFX] KRAK—
+
+[PANEL 4] VISUAL: Mission Control. Every head turns. Alarm lights.
+[DIALOGUE:MARGARET] Cabin pressure is dropping. [DIALOGUE:MARA] Asteria,
+Houston. Elena, do you copy?
+
+[PANEL 5] VISUAL: Black panel. Only a radio bubble. [NARRATOR] Silence.
+For eleven minutes, silence. [DIALOGUE:ELENA] (radio) Houston... I think
+it's just me up here.
+
+[PANEL 6] VISUAL: Close-up of Mara's face, very still, reflected in the
+dark monitor. [NARRATOR] There are moments when the whole world goes quiet.
+Not because it has stopped moving, but because you finally understand how
+much you have to lose.
+
+[TRANSITION] TEXT: SEVEN YEARS EARLIER
+
+[END]

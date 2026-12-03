@@ -1,0 +1,73 @@
+OBJECT REFERENCE — THE QUIET BETWEEN STARS Props should remain visually
+consistent when they recur. Use the IDs below as asset keys in the game.
+
+[OBJECT] ID: SILVER_WRISTWATCH NAME: Silver wristwatch OWNER: Mara
+DESCRIPTION: An old, modest silver wristwatch inherited from Mara’s
+father. It has a simple round face, a worn metal band, and small
+scratches from years of use. STORY_FUNCTION: Represents Mara’s family
+history, memory, and the life she carried with her into the programme.
+APPEARANCE_NOTES: Show on Mara’s wrist in close-ups, especially when she
+is anxious or making a difficult decision.
+
+[OBJECT] ID: RED_NOTEBOOK NAME: Red flight notebook OWNER: Elena
+DESCRIPTION: A small red notebook with a slightly worn cover. Contains
+handwritten calculations, flight notes, observations, and private
+thoughts. STORY_FUNCTION: Represents Elena’s inner life beneath her
+confident exterior. APPEARANCE_NOTES: Can appear in training-hangar
+scenes and personal moments. Handwriting should look informal and
+varied.
+
+[OBJECT] ID: CASSETTE_TAPE NAME: Cassette tape OWNER: Elena / shared
+DESCRIPTION: A standard audio cassette with a handwritten paper label.
+It is a personal mixtape. STORY_FUNCTION: Optional recurring
+relationship motif and potential future collectible. The current script
+references a record rather than a cassette; the cassette may be
+introduced in a later expansion. APPEARANCE_NOTES: Keep label simple and
+handwritten. Do not imply a specific copyrighted song list.
+
+[OBJECT] ID: MISSION_PATCH NAME: Asteria mission patch OWNER: Mission
+crew DESCRIPTION: An embroidered fictional mission patch. Suggested
+design: a small stylised Earth beneath a simple orbital arc, with the
+word ASTERIA. STORY_FUNCTION: Represents the crew’s shared purpose and
+the years of work invested in the mission. APPEARANCE_NOTES: Appears on
+crew flight suits and in launch-preparation scenes.
+
+[OBJECT] ID: EMERGENCY_OVERRIDE_KEY NAME: Emergency override key OWNER:
+Orbital observatory DESCRIPTION: A physical metal key beside a red
+safety cover on the backup-control panel. A small label reads BACKUP
+CONTROL. STORY_FUNCTION: The central object of the final decision.
+Turning it disables the observatory’s main power network and activates
+backup control. APPEARANCE_NOTES: Use a tight close-up in Chapter 5. The
+key should look mechanical and tactile, not like a modern touchscreen
+control.
+
+[OBJECT] ID: RECORD_PLAYER NAME: Record player OWNER: Mara DESCRIPTION:
+An older home record player with a simple tonearm and visible vinyl
+record. It sits beside a stack of records in Mara’s apartment.
+STORY_FUNCTION: Creates an intimate domestic setting and becomes a
+shared memory between Mara and Elena. APPEARANCE_NOTES: Show the record
+spinning in the apartment scene. No identifiable album artwork is
+required.
+
+[OBJECT] ID: ENGINEERING_DIAGRAMS NAME: Engineering diagrams OWNER: Mara
+/ Asteria programme DESCRIPTION: Printed technical drawings, system
+schematics, and handwritten calculations. Use fictional diagrams and
+labels. STORY_FUNCTION: Visually establish Mara’s expertise and the
+technical nature of the story. APPEARANCE_NOTES: Use close-ups to make
+the diagrams feel tactile. Avoid real-world technical claims that are
+not needed by the story.
+
+[OBJECT] ID: TABLET NAME: Mission tablet OWNER: James and crew
+DESCRIPTION: A compact early-1990s fictional data terminal used to
+display sensor readings and station schematics. STORY_FUNCTION: Delivers
+information about the pressure fault and power network.
+APPEARANCE_NOTES: Keep the interface period-inspired: simple monochrome
+or muted displays, physical buttons, and readable warning labels.
+
+[OBJECT] ID: COMMUNICATIONS_HEADSET NAME: Communications headset OWNER:
+James / mission control staff DESCRIPTION: A practical over-ear headset
+with microphone boom and cable. STORY_FUNCTION: Connects the people
+inside the station with mission control. APPEARANCE_NOTES: Use in
+mission-control and communications scenes.
+
+[END]

@@ -1,0 +1,41 @@
+[SECTION] ID: ENDING_B TITLE: THE WEIGHT OF PROCEDURE ENDING_TYPE:
+MELANCHOLIC / COSTLY CONDITION: final == procedure
+
+[SCENE] ID: EB_S01_ORDER LOCATION: MISSION_CONTROL TIME: 15:02
+
+[PANEL 1] VISUAL: Mara, eyes on Margaret. [DIALOGUE:MARA] (radio) Elena.
+Follow procedure. Reopen the latches. Close them in sequence. We'll land
+on the next window. [DIALOGUE:ELENA] (radio) ...Is that you, or is that
+Flight? [DIALOGUE:MARA] (radio) It's both.
+
+[PANEL 2] VISUAL: Elena's hand leaving the key. She puts her helmet back on.
+[DIALOGUE:ELENA] (radio) Copy, Houston. Going back out.
+
+[SCENE] ID: EB_S02_HOURS LOCATION: EXTERIOR_SERVICE_PANEL TIME: 15:30–19:10
+
+[PANEL 1] VISUAL: Three small panels of the same latch, the light changing
+from day to night to day. [NARRATOR] It took three hours and forty
+minutes. Every latch closed. The door pulled true.
+
+[PANEL 2] VISUAL: Mission Control, quiet. The surgeon's console.
+[NARRATOR] At 21:52, ninety minutes before the next landing window, Thomas
+Reed stopped breathing. Elena held his hand, and Mara stayed on the loop
+with her the whole time, and it was not enough.
+
+[SCENE] ID: EB_S03_HOSPITAL LOCATION: HOSPITAL_ROOM TIME: JANUARY 1992
+
+[PANEL 1] VISUAL: Elena in the hospital bed for observation, looking out
+the window. Mara in the chair. [DIALOGUE:ELENA] The board says we did
+everything right. [DIALOGUE:MARA] We did. [DIALOGUE:ELENA] Then why does
+it feel like this?
+
+[PANEL 2] VISUAL: Mara reaching for Elena's hand; Elena lets her.
+[DIALOGUE:MARA, condition warning == told] I don't know. But we said
+we'd decide things together. So we'll carry this together.
+[DIALOGUE:MARA, condition warning == broke_up] I don't know. I tried to
+make the safe choice for you once. I keep doing it. I'm sorry.
+[NARRATOR] Procedure had brought the orbiter home whole. It had not been
+built to bring everyone home. [NARRATOR] Elena never flew again. On clear
+nights she still asked Mara for the names of the faint ones.
+
+[END]

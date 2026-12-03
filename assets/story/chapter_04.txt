@@ -1,0 +1,76 @@
+﻿[SECTION] ID: CHAPTER_04 TITLE: THE LOOP TIMELINE: DECEMBER 29 1991,
+13:30–14:40 PURPOSE: The two time-lines have met. No more flashbacks. Mara
+has only her voice, and the rules of the room. James dies, and Mara must
+decide whether to tell Elena the truth.
+
+[SCENE] ID: C04_S01_SURGEON LOCATION: MISSION_CONTROL TIME: 13:30
+
+[PANEL 1] VISUAL: Mission Control. The flight surgeon's console flashing.
+Margaret leans over it, then straightens. [DIALOGUE:MARGARET] (to the
+room) Flight surgeon reports we've lost James Park's vital signs.
+[NARRATOR] The room did not make a sound. Forty people, and not one sound.
+
+[PANEL 2] VISUAL: Mara's hand frozen over her headset switch. Her watch.
+[INTERNAL:MARA] James. Who stood in my corner for seven years and never
+once asked me for anything.
+
+[PANEL 3] VISUAL: Margaret, low, to Mara only. [DIALOGUE:MARGARET] She's
+outside with eight latches to go. Do not tell her. Not until she's back in
+the cabin. That's an order, CAPCOM.
+
+[PANEL 4] VISUAL: Over the loop, Elena's voice. [DIALOGUE:ELENA] (radio)
+Houston, you've gone quiet. How's James doing? [DIALOGUE:ELENA] (radio,
+condition: warning == broke_up) Mara? You tried to leave me once to keep
+me safe. Don't you dare do it from down there. [DIALOGUE:ELENA] (radio,
+condition: warning == told) Mara? We said no more deciding for each other.
+Hold me to that.
+
+[CHOICE] ID: CHOICE_04_THE_TRUTH PROMPT: Elena is asking about James.
+Margaret is watching. What does Mara say?
+
+[OPTION] ID: C4_A TEXT: Tell her the truth. Now. EFFECT: Set truth = told.
+NEXT: C04_PATH_A
+
+[OPTION] ID: C4_B TEXT: Follow the order. "Focus on the latch." EFFECT: Set
+truth = waited. NEXT: C04_PATH_B
+
+[SCENE] ID: C04_PATH_A CONDITION: truth == told [PANEL] VISUAL: Mara turns
+away from Margaret and keys the mic. [DIALOGUE:MARA] (radio) Elena. James
+is gone. About ten minutes ago. I'm so sorry. [PANEL] VISUAL: Exterior.
+Elena pressing her glove to her visor. A long silent panel.
+[DIALOGUE:ELENA] (radio) ...Thank you for telling me. [DIALOGUE:ELENA]
+(radio) Okay. Okay. Give me the next latch. [PANEL] VISUAL: Margaret looks
+at Mara for a long moment. Then nods, once. [DIALOGUE:MARGARET] Noted,
+CAPCOM. Carry on.
+
+[SCENE] ID: C04_PATH_B CONDITION: truth == waited [PANEL] VISUAL: Mara
+swallows. [DIALOGUE:MARA] (radio) Focus on the latch, Elena. One thing at a
+time. [PANEL] VISUAL: Exterior. Elena's hand pauses on the wrench.
+[DIALOGUE:ELENA] (radio) That isn't an answer. [DIALOGUE:ELENA] (radio)
+...You'd have said "he's fine". You always tell me when things are fine.
+[NARRATOR] Elena worked out the truth from the silence. Mara heard her
+understand it, two hundred miles up, and could do nothing at all.
+
+[SCENE] ID: C04_S02_PLAN LOCATION: MISSION_CONTROL TIME: 14:20
+
+[PANEL 1] VISUAL: Margaret at the main screen with the latch schematic.
+[DIALOGUE:MARGARET] The door is warped. If she reopens every latch and
+closes them again in sequence, it may pull the door true.
+[DIALOGUE:MARGARET] That takes four hours. We miss the Edwards window. Next
+landing opportunity is in twelve hours.
+
+[PANEL 2] VISUAL: Dr Samuel Okafor, the flight surgeon, at his console,
+hand pressed to his headset. Mara looking up.
+[DIALOGUE:SAMUEL] Commander Reed has decompression sickness.
+Without a hospital, I don't think he has twelve hours.
+
+[PANEL 3] VISUAL: Mara looking at the Earth on the big screen. Then
+at the red BACKUP CONTROL key on the cabin camera feed. [NARRATOR] There were
+two people left alive on Asteria-9. Every plan in the room could save one
+of them. Mara had to tell Elena which.
+
+[PANEL 4] VISUAL: Exterior. Elena, very calm. [DIALOGUE:ELENA] (radio)
+Houston. I heard the surgeon. I'm coming inside. [DIALOGUE:ELENA] (radio)
+I'm not reopening those latches.
+
+[END]

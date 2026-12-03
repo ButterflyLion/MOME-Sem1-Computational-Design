@@ -1,0 +1,111 @@
+[SECTION] ID: CHAPTER_01 TITLE: THE CALL TIMELINE: DEC 29 1991 FRAME,
+THEN 1984 PURPOSE: Introduce Mara's life on the ground (the sister, the
+niece she half-raised), her selection, and Elena. Plant the book's central
+idea: bravery is not feeling fear; courage is feeling it and going anyway.
+
+[SCENE] ID: C01_FRAME LOCATION: ORBITAL_OBSERVATORY TIME: DEC 29 1991,
+10:49
+
+[PANEL 1] VISUAL: The orbiter cabin, red warning light, equipment
+floating. Elena alone in her suit, helmet off. [DIALOGUE:ELENA] (radio)
+Thomas found the hole. He taped it shut with a clipboard. Then he passed
+out. Dale's gone. [DIALOGUE:MARA] (radio) Copy. Elena — what about James?
+[DIALOGUE:ELENA] (radio) Breathing. Barely.
+
+[PANEL 2] VISUAL: Mission Control. Mara's knuckles white on the console.
+[DIALOGUE:ELENA] (radio) Mara. We left the hatch open. That was us. That
+was me. [DIALOGUE:MARA] (radio) We'll talk about that on the ground. Right
+now you and I have work to do.
+
+[SCENE] ID: C01_S01_CALL LOCATION: MARA_OFFICE TIME: SPRING 1984
+
+[PANEL 1] VISUAL: Mara's crowded university office. Star charts,
+engineering diagrams, cold coffee, a child's drawing of a rocket pinned to
+the wall. [NARRATOR] Seven years earlier, Mara was 25, a systems engineer
+who had loved the stars since before she could spell them. [NARRATOR] Her
+sister Celia had shown her the advert: ASTERIA PROGRAMME — NOW SELECTING
+WOMEN.
+
+[PANEL 2] VISUAL: Phone ringing. Mara answers. [DIALOGUE:MARA] Ellison.
+[DIALOGUE:MARGARET] (phone) Dr Ellison, Margaret Hayes, Asteria selection.
+[DIALOGUE:MARGARET] (phone) We would like you in Houston in July. As a
+candidate.
+
+[PANEL 3] VISUAL: Mara looks at the child's drawing; her watch beside the
+phone. [DIALOGUE:MARA] Yes. Yes. I'm sorry, I'm meant to say something
+cleverer than that. [DIALOGUE:MARGARET] (phone) "Yes" will do.
+
+[PANEL 4] VISUAL: Mara on the phone again, smaller, softer. [NARRATOR] The
+first person she called was not her sister. It was Pippa, six years old.
+[DIALOGUE:MARA] Pip. Aunt Mara's going to learn to be an astronaut.
+[DIALOGUE:PIPPA] (phone) Will you bring me a star? [DIALOGUE:MARA] I'll
+bring you the names of all of them.
+
+[SCENE] ID: C01_S02_HANGAR LOCATION: TRAINING_HANGAR TIME: JULY 1984
+
+[PANEL 1] VISUAL: The vast hangar. New candidates in jumpsuits. James,
+reading while he walks, goes straight into Mara. [NARRATOR] A man reading
+while he walked went straight into Mara. [DIALOGUE:JAMES] Sorry! Sorry —
+James Park. Communications. I'm told I talk too much when I'm nervous.
+[DIALOGUE:MARA] Mara. I talk too little. We'll average out.
+
+[PANEL 2] VISUAL: Elena leaning against a training-aircraft wing, red
+notebook in hand, watching them. [DIALOGUE:ELENA] You two look like you've
+been told the coffee is free. [DIALOGUE:ELENA] It isn't. Elena Varga.
+Pilot. Or I will be, if they ever let a woman fly the thing.
+
+[PANEL 3] VISUAL: Thomas at the front of the briefing area; Margaret
+beside him. [DIALOGUE:THOMAS] Welcome to Group Nine. Some of you will fly.
+All of you will help someone else fly. [DIALOGUE:MARGARET] Every
+procedure you learn here was paid for by someone who didn't come home. Do
+not skip a single one.
+
+[NARRATOR] Mara wrote that down. She would remember it on December 29.
+
+[SCENE] ID: C01_S03_JET LOCATION: TRAINING_HANGAR (T-38 TRAINING JET)
+TIME: AUGUST 1984
+
+[PANEL 1] VISUAL: The training jets in the hangar. [NARRATOR] Mara's first
+flight in the T-38 training jet. [NARRATOR] Elena already had her pilot's
+licence, so she got the front seat. Mara got the back, and a sick bag.
+[DIALOGUE:ELENA] You've gone very quiet, Ellison. [DIALOGUE:MARA] I'm
+calculating.
+
+[CHOICE] ID: CHOICE_01_COURAGE PROMPT: The canopy is about to close. Elena
+asks if Mara is all right.
+
+[OPTION] ID: C1_A TEXT: "No. I'm terrified." EFFECT: Set courage =
+admitted. NEXT: C01_PATH_A
+
+[OPTION] ID: C1_B TEXT: "I'm fine. Completely fine." EFFECT: Set courage =
+hidden. NEXT: C01_PATH_B
+
+[SCENE] ID: C01_PATH_A CONDITION: courage == admitted [PANEL] VISUAL:
+Close two-shot. Elena serious for once. [DIALOGUE:ELENA] Good. My dad flew
+for the navy. He said bravery is when you aren't scared. [DIALOGUE:ELENA]
+Courage is when you are, and you go anyway. He said courage was the only
+one worth having. [DIALOGUE:MARA] Where is he now? [DIALOGUE:ELENA] He
+didn't come home. I was six. [PANEL] VISUAL: The jet roars off. [SFX]
+WHOOOSH. [NARRATOR] Mara flew scared. It was the first brave thing she
+ever admitted to.
+
+[SCENE] ID: C01_PATH_B CONDITION: courage == hidden [PANEL] VISUAL: Elena
+raises an eyebrow, then grins and closes the canopy. [DIALOGUE:ELENA]
+Liar. Hold on to something. [SFX] WHOOOSH. [PANEL] VISUAL: That night. Mara finds a torn page from a
+red notebook in her locker. [NARRATOR] It read: "Bravery is not being
+scared. Courage is being scared and going anyway. My dad said only one of
+them is worth having. — E." [NARRATOR] Mara kept it in her wallet for
+seven years.
+
+[SCENE] ID: C01_S04_BAR LOCATION: TRAINING_HANGAR (STAFF AREA) TIME: THAT
+EVENING
+
+[PANEL 1] VISUAL: Elena and Mara side by side, paper cups, hangar doors
+open to the evening. [DIALOGUE:ELENA] Why do you want it? Space. Honest
+answer. [DIALOGUE:MARA] Because there's a little girl in Ohio who thinks I
+hung the moon. I'd like to have at least been near it.
+[DIALOGUE:ELENA] I want to be on the short list. The people who left.
+[NARRATOR] They talked until the security guard turned the lights off on
+them. Mara did not notice the time. She always noticed the time.
+
+[END]

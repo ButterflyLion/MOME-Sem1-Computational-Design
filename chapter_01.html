@@ -1,0 +1,239 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Call · The Quiet Between Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/comic.css?v=9">
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="keep-state">&larr; cover</a>
+  <div class="chapter-name">Chapter One · The Call</div>
+  <span style="width:60px"></span>
+</header>
+<main class="book" id="comic"></main>
+
+<script src="engine/comic.js?v=11"></script>
+<script>
+/* Script: assets/story/chapter_01.txt */
+var F = function (s) { return s.flags; };
+
+Comic.start({
+  id: "ch1",
+  title: "Chapter One",
+  unlocks: 2,
+  nextHref: "chapter_02.html",
+  nextLabel: "Chapter Two: Star-stuff",
+  pages: [
+
+    /* ===== PRESENT: the cabin ===== */
+    { era: "present", year: "DEC 29 1991", clock: "LIVE · 10:49 CST", panels: [
+      { w: 6, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "50% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_worried", x: 50, h: 80, flip: true }],
+        text: [
+          ["cap", "Asteria-9. Two hundred miles up. The cabin lights are red."],
+          ["radio", "ELENA", "Thomas found the hole. He taped it shut with a clipboard — then he passed out.", "l"],
+          ["radio", "ELENA", "Dale's gone.", "l"]
+        ] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 60%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_worried", x: 0, h: 80 }],
+        text: [
+          ["say", "r", "Copy. Elena... what about James?", "tail-l"],
+          ["radio", "ELENA", "Breathing. Barely.", "r"]
+        ] },
+      { w: 3, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "20% 50%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_crying", x: 22, h: 78, flip: true }],
+        text: [["radio", "ELENA", "Mara. We left the hatch open. That was us. | That was *me*.", "l"]] },
+      { w: 6, h: "short", bg: "MISSION_CONTROL", pos: "50% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_determined", x: 2, h: 100 }],
+        text: [["say", "r", "We'll talk about that on the ground. Right now, you and I have work to do.", "tail-l"]] }
+    ] },
+
+    /* ===== PAST: the call ===== */
+    { era: "past", year: "Spring 1984", panels: [
+      { w: 6, h: "tall", bg: "MARA_OFFICE", pos: "50% 50%",
+        figs: [{ c: "Mara", p: "body/civilian_torso_seated", x: 6, h: 74 }],
+        props: [{ o: "engineering_diagrams", x: 70, y: 58, w: 22, r: 6 }],
+        text: [
+          ["cap", "Seven years earlier, Mara Ellison was twenty-five: a systems engineer who had loved the stars since before she could spell them.", "right"],
+          ["cap", "Her sister Celia had shown her the advert. ASTERIA PROGRAMME — NOW SELECTING WOMEN.", "right"]
+        ] },
+      { w: 3, h: "tall", bg: "MARA_OFFICE", pos: "30% 50%", zoom: 1.2,
+        figs: [{ c: "Mara", p: "body/civilian_torso_seated", x: 0, h: 52 }],
+        sfx: [{ t: "BRRING", x: 58, y: 70, s: 34, r: -12 }],
+        text: [
+          ["say", "l", "Ellison."],
+          ["radio", "MARGARET · PHONE", "Dr Ellison. Margaret Hayes, Asteria selection. We would like you in Houston in July. As a candidate.", "r"]
+        ] },
+      { w: 3, h: "xtall", bg: "MARA_OFFICE", pos: "80% 50%", zoom: 1.2,
+        // torso-up: the figure is drawn larger than the panel and its legs run out of frame
+        figs: [{ c: "Mara", p: "body/civilian_standing", x: 18, h: 136, b: -82, flip: true }],
+        doodles: { kind: "star", n: 3 },
+        text: [
+          ["say", "r", "Yes. Yes! Sorry, I'm meant to say something cleverer than that."],
+          ["radio", "MARGARET · PHONE", "“Yes” will do.", "l"]
+        ] }
+    ] },
+
+    { era: "past", year: "Spring 1984", panels: [
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "70% 50%",
+        figs: [{ c: "Mara", p: "body/civilian_standing", x: 14, h: 88 }],
+        text: [
+          ["cap", "The first person she called was not her sister."],
+          ["say", "r", "Pip? It's Aunt Mara. I'm going to learn to be an astronaut."]
+        ] },
+      { w: 3, h: "tall",
+        figs: [{ c: "Pippa", p: "body/child_on_phone", x: 30, h: 70, flip: true }],
+        doodles: { kind: "star", n: 6 },
+        text: [
+          ["cap", "Pippa. Six years old. Ohio.", "right"],
+          ["radio", "PIPPA · PHONE", "Will you bring me back a star?", "l"]
+        ] },
+      { w: 6, h: "short", bg: "MARA_APARTMENT", pos: "40% 30%",
+        figs: [{ c: "Mara", p: "body/civilian_standing", x: 8, h: 300, b: -205 }],
+        doodles: { kind: "star", n: 4, side: "r" },
+        text: [["say", "r", "I'll bring you the names of all of them.", "tail-l"]] }
+    ] },
+
+    /* ===== PAST: the hangar ===== */
+    { era: "past", year: "July 1984", panels: [
+      { w: 6, h: "xtall", bg: "TRAINING_HANGAR", pos: "50% 60%",
+        figs: [
+          { c: "James", p: "body/civilian_standing_tablet_in_hands", x: 10, h: 82 },
+          { c: "Mara", p: "body/training_standing_hands_in_pockets", x: 60, h: 84, flip: true }
+        ],
+        text: [
+          ["cap", "Houston. Group Nine's first morning. A man reading while he walked went straight into Mara."],
+          ["say", "l", "Sorry! Sorry. James Park. Communications. I talk too much when I'm nervous."],
+          ["say", "r", "Mara. I talk too little. We'll average out."]
+        ] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "80% 50%",
+        figs: [{ c: "Elena", p: "body/training_standing_arms_crossed", x: 38, h: 68, flip: true }],
+        text: [["say", "r", "You two look like someone told you the coffee's free. It isn't."]] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "60% 40%", zoom: 1.2,
+        figs: [{ c: "Elena", p: "faces/training_amused", x: 26, h: 76, flip: true }],
+        text: [["say", "r", "Elena Varga. Pilot. | Or I will be, if they ever let a woman fly the thing."]] }
+    ] },
+
+    { era: "past", year: "July 1984", panels: [
+      { w: 6, h: "xtall", bg: "TRAINING_HANGAR", pos: "50% 40%",
+        figs: [
+          { c: "Thomas", p: "body/training_standing_arms_crossed", x: 12, h: 84 },
+          { c: "Margaret", p: "body/standing_arms_crossed", x: 62, h: 80, flip: true }
+        ],
+        text: [
+          ["say", "l", "Welcome to Group Nine. Some of you will fly. All of you will help someone else fly."],
+          ["say", "r", "Every procedure you learn here was paid for by someone who didn't come home. Do not skip a single one."]
+        ] },
+      { w: 6, h: "short", bg: "TRAINING_HANGAR", pos: "30% 70%",
+        figs: [{ c: "Mara", p: "faces/training_determined", x: 3, h: 100 }],
+        text: [
+          ["cap", "Mara wrote that down.", "right"],
+          ["cap", "She would remember it on December 29.", "right"]
+        ] }
+    ] },
+
+    /* ===== PAST: first flight in the training jet ===== */
+    { era: "past", year: "August 1984", panels: [
+      { w: 6, h: "tall", bg: "TRAINING_HANGAR", pos: "10% 55%",
+        text: [
+          ["cap", "Mara's first flight in the T-38 training jet."],
+          ["cap", "Elena already had her pilot's licence, so she got the front seat. Mara got the back, and a sick bag.", "right"]
+        ] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "20% 20%", zoom: 1.3,
+        figs: [{ c: "Elena", p: "faces/training_amused", x: 0, h: 78 }],
+        text: [["say", "l", "You've gone very quiet, Ellison."]] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "80% 20%", zoom: 1.3,
+        figs: [{ c: "Mara", p: "faces/training_worried", x: 26, h: 78, flip: true }],
+        text: [["say", "r", "I'm calculating."], ["say", "l", "Calculating what?", "small"]] }
+    ] },
+
+    { era: "past", year: "August 1984",
+      choice: {
+        id: "CHOICE_01_COURAGE",
+        prompt: "The canopy is about to close. Elena asks if Mara is all right. What does Mara say?",
+        options: [
+          { key: "C1_A", text: "“No. I'm terrified.”", set: { courage: "admitted" } },
+          { key: "C1_B", text: "“I'm fine. Completely fine.”", set: { courage: "hidden" } }
+        ]
+      } },
+
+    /* --- C1_A: admitted --- */
+    { era: "past", year: "August 1984", when: function (s) { return F(s).courage === "admitted"; }, panels: [
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "20% 30%", zoom: 1.3,
+        figs: [{ c: "Elena", p: "faces/training_neutral", x: 0, h: 74 }],
+        text: [
+          ["say", "l", "Good. My dad flew for the navy. He said bravery is when you aren't scared."],
+          ["say", "l", "Courage is when you are, and you go anyway. Only one of them is worth having."]
+        ] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "80% 30%", zoom: 1.3,
+        figs: [{ c: "Mara", p: "faces/training_neutral", x: 26, h: 74, flip: true }],
+        text: [
+          ["say", "r", "Where is he now?"],
+          ["say", "l", "He didn't come home. I was six."]
+        ] },
+      { w: 6, h: "short", bg: "TRAINING_HANGAR", pos: "50% 85%",
+        sfx: [{ t: "WHOOOSH", x: 52, y: 40, s: 54, r: -8 }],
+        doodles: { kind: "leaf", n: 3 },
+        text: [["cap", "Mara flew scared. | It was the first brave thing she ever admitted to."]] }
+    ] },
+
+    /* --- C1_B: hidden --- */
+    { era: "past", year: "August 1984", when: function (s) { return F(s).courage === "hidden"; }, panels: [
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "20% 30%", zoom: 1.3,
+        figs: [{ c: "Elena", p: "faces/training_amused", x: 0, h: 74 }],
+        sfx: [{ t: "WHOOOSH", x: 34, y: 80, s: 40, r: -8 }],
+        text: [["say", "l", "Liar. | Hold on to something."]] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "90% 60%", dark: true,
+        props: [{ o: "red_notebook", x: 30, y: 44, w: 42, r: -8 }],
+        text: [["cap", "That night a torn page from a red notebook was waiting in Mara's locker."]] },
+      { w: 6, h: "short",
+        doodles: { kind: "leaf", n: 3 },
+        text: [
+          ["cap", "“Bravery is not being scared. Courage is being scared and going anyway. My dad said only one of them is worth having. — E.”", "center"],
+          ["cap", "Mara kept it in her wallet for seven years.", "right"]
+        ] }
+    ] },
+
+    /* ===== PAST: after hours ===== */
+    { era: "past", year: "August 1984", panels: [
+      { w: 6, h: "xtall", bg: "TRAINING_HANGAR", pos: "50% 70%",
+        figs: [
+          { c: "Elena", p: "body/training_torso_arms_crossed", x: 8, h: 64 },
+          { c: "Mara", p: "body/training_torso_arms_crossed", x: 56, h: 64, flip: true }
+        ],
+        text: [
+          ["cap", "That evening. Paper cups, hangar doors open to the heat."],
+          ["say", "l", "Why do you want it? Space. Honest answer."],
+          ["say", "r", "Because there's a little girl in Ohio who thinks I hung the moon. I'd like to have at least been near it."]
+        ] },
+      { w: 6, h: "short", bg: "TRAINING_HANGAR", pos: "40% 40%",
+        figs: [{ c: "Elena", p: "faces/training_smiling", x: 3, h: 100 }],
+        doodles: { kind: "star", n: 4, side: "r" },
+        text: [
+          ["say", "r", "I want to be on the short list. The people who left.", "tail-l"],
+          ["cap", "They talked until the guard switched the lights off on them. Mara, who always noticed the time, hadn't.", "right"]
+        ] }
+    ] }
+  ],
+
+  end: function (s) {
+    var admitted = F(s).courage === "admitted";
+    return {
+      title: "End of Chapter One",
+      text: admitted
+        ? "Mara told the truth about being scared — and learned the difference between bravery and courage."
+        : "Mara hid her fear. Elena saw through it anyway, and left the lesson in her locker.",
+      recap: "Your choice will be remembered on December 29.",
+      href: "chapter_02.html",
+      label: "Chapter Two: Star-stuff"
+    };
+  }
+});
+</script>
+</body>
+</html>

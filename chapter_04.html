@@ -1,0 +1,174 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loop · The Quiet Between Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/comic.css?v=9">
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="keep-state">&larr; cover</a>
+  <div class="chapter-name">Chapter Four · The Loop</div>
+  <span style="width:60px"></span>
+</header>
+<main class="book" id="comic"></main>
+
+<script src="engine/comic.js?v=11"></script>
+<script>
+/* Script: assets/story/chapter_04.txt — the whole chapter is December 29, 1991 */
+var F = function (s) { return s.flags; };
+
+Comic.start({
+  id: "ch4",
+  title: "Chapter Four",
+  era: "present",
+  year: "DEC 29 1991",
+  unlocks: 5,
+  pages: [
+
+    /* ===== James ===== */
+    { clock: "LIVE · 13:30 CST", panels: [
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "50% 40%",
+        figs: [
+          { c: "Samuel", p: "body/torso_seated_headset", x: 4, h: 58 },
+          { c: "Margaret", p: "body/standing_working_on_tablet", x: 64, h: 70, flip: true }
+        ],
+        text: [
+          ["say", "l", "Flight, Surgeon. I've lost James Park's vital signs."],
+          ["cap", "Forty people in the room.", "right"],
+          ["cap", "Not one sound.", "right"]
+        ] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_crying", x: 0, h: 72 }],
+        text: [["cap", "James. Who stood in her corner for seven years and never once asked her for anything."]] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "70% 40%", dark: true,
+        figs: [{ c: "Margaret", p: "body/torso_arms_crossed", x: 30, h: 58, flip: true }],
+        text: [
+          ["say", "r", "She's outside with eight latches to go. Do not tell her. Not until she's back in the cabin."],
+          ["say", "r", "That's an order, CAPCOM.", "small"]
+        ] }
+    ] },
+
+    { clock: "LIVE · 13:34 CST", panels: [
+      { w: 6, h: "xtall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "40% 50%",
+        figs: [{ c: "Elena", p: "faces/suited_with_helmet", x: 52, h: 58, flip: true }],
+        text: [
+          ["radio", "ELENA", "Houston, you've gone quiet. How's James doing?", "l"],
+          ["radio", "ELENA", function (s) {
+            return F(s).warning === "broke_up"
+              ? "Mara? You tried to leave me once to keep me safe. Don't you dare do it from down there."
+              : "Mara? We said no more deciding things for each other. Hold me to that.";
+          }, "l"]
+        ] },
+      { w: 6, h: "short", bg: "MISSION_CONTROL", pos: "50% 60%", dark: true,
+        figs: [
+          { c: "Mara", p: "faces/training_worried", x: 2, h: 100 },
+          { c: "Margaret", p: "faces/neutral", x: 74, h: 100, flip: true }
+        ],
+        text: [["cap", "Margaret is watching.", "center"]] }
+    ] },
+
+    { choice: {
+        id: "CHOICE_04_THE_TRUTH",
+        prompt: "Elena is asking about James. Margaret is watching. What does Mara say?",
+        options: [
+          { key: "C4_A", text: "Tell her the truth. Now.", set: { truth: "told" } },
+          { key: "C4_B", text: "Follow the order: “Focus on the latch.”", set: { truth: "waited" } }
+        ]
+      } },
+
+    /* --- C4_A: the truth --- */
+    { clock: "LIVE · 13:35 CST", when: function (s) { return F(s).truth === "told"; }, panels: [
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_determined", x: 0, h: 72 }],
+        text: [
+          ["cap", "Mara turns away from Margaret, and keys the mic."],
+          ["say", "r", "Elena. James is gone. About ten minutes ago. I'm so sorry.", "tail-l"]
+        ] },
+      { w: 3, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "60% 50%", dark: true,
+        figs: [{ c: "Elena", p: "faces/suited_with_helmet", x: 28, h: 66, flip: true }],
+        text: [["cap", "A very long silence."], ["radio", "ELENA", "...Thank you for telling me.", "l"]] },
+      { w: 6, h: "short", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "30% 60%",
+        text: [["radio", "ELENA", "Okay. | Okay. Give me the next latch.", "m"]] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "60% 50%",
+        figs: [
+          { c: "Mara", p: "body/training_torso_seated_at_computer", x: 0, h: 62 },
+          { c: "Margaret", p: "body/standing_arms_crossed", x: 66, h: 72, flip: true }
+        ],
+        text: [
+          ["cap", "Margaret looks at Mara for a long moment. Then nods, once."],
+          ["say", "r", "Noted, CAPCOM. | Carry on."]
+        ] }
+    ] },
+
+    /* --- C4_B: the order --- */
+    { clock: "LIVE · 13:35 CST", when: function (s) { return F(s).truth === "waited"; }, panels: [
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_worried", x: 0, h: 72 }],
+        text: [["say", "r", "Focus on the latch, Elena. One thing at a time.", "tail-l"]] },
+      { w: 3, h: "tall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "60% 50%", dark: true,
+        figs: [{ c: "Elena", p: "faces/suited_with_helmet", x: 28, h: 66, flip: true }],
+        text: [["radio", "ELENA", "That isn't an answer.", "l"]] },
+      { w: 6, h: "xtall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "80% 50%", dark: true,
+        text: [
+          ["radio", "ELENA", "...You'd have said “he's fine”. You always tell me when things are fine.", "m"],
+          ["cap", "Elena worked out the truth from the silence."],
+          ["cap", "Mara heard her understand it, two hundred miles up, and could do nothing at all.", "right"]
+        ] }
+    ] },
+
+    /* ===== the plan ===== */
+    { clock: "LIVE · 14:20 CST", panels: [
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "50% 30%",
+        figs: [{ c: "Margaret", p: "body/standing_working_on_tablet", x: 62, h: 66, flip: true }],
+        text: [
+          ["say", "r", "The door is warped. If she reopens every latch and closes them again in sequence, it might pull true."],
+          ["say", "r", "Four hours. We miss Edwards. Next landing opportunity: twelve hours from now."]
+        ] },
+      { w: 6, h: "tall", bg: "MISSION_CONTROL", pos: "20% 60%", dark: true,
+        figs: [{ c: "Samuel", p: "faces/worried_headset", x: 2, h: 76 }],
+        text: [
+          ["say", "r", "Flight, Surgeon. Commander Reed has decompression sickness.", "tail-l"],
+          ["say", "r", "Without a hospital, I don't believe he has twelve hours.", "tail-l"]
+        ] }
+    ] },
+
+    { clock: "LIVE · 14:31 CST", panels: [
+      { w: 4, h: "tall", bg: "MISSION_CONTROL", pos: "50% 20%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_neutral", x: 2, h: 74 }],
+        text: [
+          ["cap", "Two people left alive on Asteria-9. Every plan in the room could save one of them.", "right"],
+          ["cap", "Mara would have to tell Elena which.", "right"]
+        ] },
+      { w: 2, h: "tall", black: true,
+        props: [{ o: "emergency_override_key", x: 10, y: 40, w: 80, r: -6 }],
+        text: [["cap", "On the cabin camera: the BACKUP CONTROL key."]] },
+      { w: 6, h: "xtall", bg: "EXTERIOR_SERVICE_PANEL_CLEAN", pos: "30% 50%",
+        figs: [{ c: "Elena", p: "faces/suited_with_helmet", x: 50, h: 58, flip: true }],
+        text: [
+          ["radio", "ELENA", "Houston. I heard the surgeon.", "l"],
+          ["radio", "ELENA", "I'm coming inside. | I'm not reopening those latches.", "l"]
+        ] }
+    ] }
+  ],
+
+  end: function (s) {
+    var told = F(s).truth === "told";
+    return {
+      title: "End of Chapter Four",
+      text: told
+        ? "Mara broke an order to tell Elena the truth. Elena kept working."
+        : "Mara followed the order. Elena found the truth in the silence.",
+      recap: "One choice left — and every one you've made comes back.",
+      href: "chapter_05.html",
+      label: "Chapter Five: The Colour of Home"
+    };
+  }
+});
+</script>
+</body>
+</html>

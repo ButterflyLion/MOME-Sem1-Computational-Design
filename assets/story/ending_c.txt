@@ -1,0 +1,45 @@
+[SECTION] ID: ENDING_C TITLE: A DIFFERENT KIND OF COURAGE ENDING_TYPE:
+HOPEFUL / OPEN CONDITION: final == open_loop
+
+[SCENE] ID: EC_S01_OPEN LOCATION: MISSION_CONTROL TIME: 15:02
+
+[PANEL 1] VISUAL: Mara stands up at the console. The whole room turns.
+Margaret does not stop her. [DIALOGUE:MARA] (radio) Elena. Everyone on
+this loop is about to hear this, and I don't care. [DIALOGUE:MARA] (radio)
+I love you. I have since a telescope and an upside-down man made of stars.
+
+[PANEL 2] VISUAL: Cabin. Elena laughing through tears. [DIALOGUE:ELENA]
+(radio) You picked now? [DIALOGUE:MARA] (radio) I'm scared. I'm doing it
+anyway. Now turn the key. Bring Thomas home. Bring yourself home to me.
+
+[PANEL 3] VISUAL: The key turns. [SFX] CLICK. [DIALOGUE:MARGARET] (to the
+room, very calm) You heard CAPCOM. All stations, support the burn.
+
+[SCENE] ID: EC_S02_BLACKOUT LOCATION: MISSION_CONTROL TIME: 15:45
+
+[PANEL 1] VISUAL: COMMS LOSS on the big screen. Nobody in the room looks at
+Mara like she's a stranger. A controller puts a coffee by her hand. [NARRATOR]
+Blackout ran three minutes long. Nobody left. [DIALOGUE:ELENA] (radio,
+condition truth == told) ...Houston. You never once lied to me today. Edwards
+in nine. Thomas is with me. [DIALOGUE:ELENA] (radio, condition truth ==
+waited) ...Houston. You finally said it. Edwards in nine. Thomas is with me.
+
+[SCENE] ID: EC_S03_AFTER LOCATION: MARA_OFFICE TIME: FEBRUARY 1992
+
+[PANEL 1] VISUAL: Margaret in Mara's office, a folder on the desk.
+[DIALOGUE:MARGARET] The review board has questions about your clearance.
+[DIALOGUE:MARA] I know. [DIALOGUE:MARGARET] I've told them I'd trust no
+one else's voice on that loop. They may not listen. [DIALOGUE:MARGARET]
+For what it's worth, it took me thirty years to be that brave about
+anything.
+
+[PANEL 2] VISUAL: Outside the hospital where Thomas is recovering. Mara and
+Elena walking out together, holding hands, in daylight. [DIALOGUE:ELENA,
+condition warning == broke_up] No more leaving me to keep me safe.
+[DIALOGUE:ELENA, condition warning == told] We said after the mission.
+[DIALOGUE:MARA] It's after. [NARRATOR] They might lose everything they had
+worked for. They had decided, together, that it was worth being seen.
+[NARRATOR] Courage, Elena's father said, is being scared and going anyway.
+Love turned out to be much the same.
+
+[END]

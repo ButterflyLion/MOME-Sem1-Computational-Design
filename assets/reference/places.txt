@@ -1,0 +1,70 @@
+LOCATION REFERENCE — THE QUIET BETWEEN STARS Use these descriptions to
+maintain consistent environments. All locations are fictional.
+
+[LOCATION] ID: MARA_OFFICE NAME: Mara’s Engineering Office ERA: 1984
+DESCRIPTION: A compact, busy university or aerospace engineering office.
+Technical drawings, calculation sheets, reference books, pencils, a
+telephone, and a half-empty coffee cup cover the desk. LIGHTING: Natural
+daylight; slightly muted, practical atmosphere. VISUAL MOTIFS: Paper
+diagrams, mechanical pencils, the silver wristwatch, the application
+form. MOOD: Focused, private, full of restrained hope.
+
+[LOCATION] ID: TRAINING_HANGAR NAME: Asteria Training Hangar ERA:
+1984–1991 DESCRIPTION: A cavernous industrial hangar containing flight
+simulators, training equipment, aircraft components, tool carts, safety
+markings, and a small staff area. LIGHTING: High industrial windows and
+overhead lights. Warm late-afternoon light can enter through the hangar
+doors. VISUAL MOTIFS: Metal structures, aircraft wings, safety lines,
+coffee cups, training screens. MOOD: Busy, practical, intimidating at
+first; gradually becomes familiar.
+
+[LOCATION] ID: MARA_APARTMENT NAME: Mara’s Apartment ERA: 1985
+DESCRIPTION: A small, comfortable apartment. Books and papers sit on the
+coffee table. Records are stacked beside an old stereo. A telescope
+stands near the window. LIGHTING: Warm lamps and soft window light; rain
+on the glass in the first apartment scene. VISUAL MOTIFS: Record player,
+records, two drinking glasses, books, telescope, window. MOOD: Intimate,
+private, warm, slightly untidy.
+
+[LOCATION] ID: MISSION_CONTROL NAME: Asteria Mission Control ERA: 1991
+DESCRIPTION: A dark operations room with rows of consoles, monitor
+banks, headsets, telephones, printed telemetry, and flight controllers.
+Margaret stands behind the controllers and watches the main displays.
+LIGHTING: Low ambient light with blue-green monitor glow and small
+status lights. VISUAL MOTIFS: Telemetry graphs, headsets, large screens,
+coffee cups, warning indicators. MOOD: Controlled tension; every
+movement feels deliberate.
+
+[LOCATION] ID: LAUNCH_FACILITY NAME: Asteria Launch Facility ERA: 1991
+DESCRIPTION: A secure launch-preparation area with observation windows,
+crew equipment, checklists, transport corridors, and access to the
+launch pad. LIGHTING: Clean, bright, institutional. VISUAL MOTIFS:
+Flight suits, checklists, windows, distant launch hardware. MOOD:
+Anticipation, nerves, ceremony.
+
+[LOCATION] ID: ORBITAL_OBSERVATORY NAME: Asteria Orbital Observatory
+ERA: 1991 DESCRIPTION: A compact fictional research station in low Earth
+orbit. It has narrow connecting corridors, a laboratory module, a
+control panel, life-support systems, an airlock, and an observation
+window. LIGHTING: Cool artificial light, instrument glow, occasional red
+warning lights. Earth provides a strong blue-white light source through
+windows. VISUAL MOTIFS: Velcro-secured equipment, handrails, tablets,
+status displays, warning lights, small windows. MOOD: Initially wondrous
+and quiet; increasingly claustrophobic during the emergency.
+
+[LOCATION] ID: EXTERIOR_SERVICE_PANEL NAME: Exterior Service Panel ERA:
+1991 DESCRIPTION: The outer surface of the observatory near a damaged
+eastern service panel. A manual latch and secondary release are
+accessible to a suited astronaut using a tether and handholds. LIGHTING:
+Hard sunlight and deep shadow, with the curved Earth in the background.
+VISUAL MOTIFS: Suit gloves, tether, metal panel, latch, tool pouch,
+Earth. MOOD: Exposed, silent, dangerous.
+
+[LOCATION] ID: HOSPITAL_ROOM NAME: Hospital Room ERA: 1991, months after
+the mission DESCRIPTION: A quiet recovery room with a hospital bed,
+bedside table, chair, window, and a few personal items. LIGHTING: Soft
+daylight, pale and understated. VISUAL MOTIFS: Bedside glass, folded
+blanket, window, chair beside the bed. MOOD: Fragile, reflective,
+unresolved.
+
+[END]

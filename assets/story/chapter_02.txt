@@ -1,0 +1,101 @@
+[SECTION] ID: CHAPTER_02 TITLE: STAR-STUFF TIMELINE: DEC 29 1991 FRAME,
+THEN 1985–1986 PURPOSE: The slow fall. Star lessons, records, James's
+crush and his kindness, and Mara realising what she feels. Ends at a door.
+
+[SCENE] ID: C02_FRAME LOCATION: MISSION_CONTROL TIME: DEC 29 1991, 11:40
+
+[PANEL 1] VISUAL: Margaret at the main screen, a schematic of the open
+payload bay. [DIALOGUE:MARGARET] The right bay door won't latch from the
+cabin. If it stays open, they burn up on re-entry. [DIALOGUE:MARGARET]
+Someone has to go outside and close it by hand.
+
+[PANEL 2] VISUAL: Mara pressing her headset closer. [DIALOGUE:MARA]
+(radio) Elena, there's no one to check your suit. You'll do it alone.
+[DIALOGUE:ELENA] (radio) No. I'll do it with you. You'll be in my ear the
+whole time. [DIALOGUE:ELENA] (radio) I'm glad it's you in that chair,
+Mara.
+
+[SCENE] ID: C02_S01_STARS LOCATION: MARA_APARTMENT TIME: AUTUMN 1985,
+NIGHT
+
+[PANEL 1] VISUAL: Mara's apartment, telescope by the window, lamplight.
+Elena at the eyepiece. [DIALOGUE:ELENA] Teach me the faint ones. Anyone can
+find the Plough. [DIALOGUE:MARA] Hercules, then. The keystone — four stars,
+a little crooked square. [DIALOGUE:ELENA] He's upside down. [DIALOGUE:MARA]
+He's always upside down. He doesn't seem to mind.
+
+[PANEL 2] VISUAL: Close-up: Mara's hand guiding Elena's shoulder to adjust
+the angle. [DIALOGUE:MARA] Almost every atom in you was made inside a star
+that died before the sun was born. [DIALOGUE:ELENA] So I'm second-hand.
+[DIALOGUE:MARA] You're star-stuff. It's not an insult. It's the nicest
+thing I know.
+
+[PANEL 3] VISUAL: Elena looks at Mara, not the sky. Small star doodles.
+[NARRATOR] Elena did not look through the telescope again for a long time.
+Mara pretended not to notice.
+
+[SCENE] ID: C02_S02_RECORDS LOCATION: MARA_APARTMENT TIME: WINTER 1985,
+RAIN
+
+[PANEL 1] VISUAL: Rain on the window. Elena cross-legged by the record
+player, flipping through a stack. [DIALOGUE:ELENA] You only own sad women
+with guitars. [DIALOGUE:MARA] I own good women with guitars.
+[DIALOGUE:ELENA] Next week I'm bringing you a record about a man lost in
+space. You'll hate it. Then you'll play it every day.
+
+[PANEL 2] VISUAL: The record spinning. Both sitting on the floor, backs to
+the sofa, shoulders not quite touching. [NARRATOR] She was right. Mara
+played it every day.
+
+[SCENE] ID: C02_S03_JAMES LOCATION: TRAINING_HANGAR TIME: SPRING 1986
+
+[PANEL 1] VISUAL: James and Mara at the simulator after hours. He fidgets
+with his headset. [DIALOGUE:JAMES] Mara, I— would you want to get dinner?
+Just us. Like a— [DIALOGUE:MARA] James. You're one of my favourite people
+on this planet. [DIALOGUE:JAMES] That's a no with a very nice bow on it.
+
+[PANEL 2] VISUAL: James smiles, a bit sad, then glances at Elena across the
+hangar. Mara follows his gaze. [DIALOGUE:JAMES] Can I say one thing?
+Whatever it is you're figuring out... this place wouldn't forgive it.
+[DIALOGUE:JAMES] I would. I'd be in your corner. Always.
+[DIALOGUE:MARA] I don't know what you mean. [DIALOGUE:JAMES] Okay. The
+offer stands anyway.
+
+[SCENE] ID: C02_S04_PINS LOCATION: LAUNCH_FACILITY TIME: AUGUST 1986
+
+[PANEL 1] VISUAL: Group Nine in a line, Thomas pinning on their astronaut
+pins. [DIALOGUE:THOMAS] Congratulations. You're not candidates any more.
+You're the people we send.
+
+[SCENE] ID: C02_S05_DOOR LOCATION: MARA_APARTMENT (DOORWAY) TIME: THAT
+NIGHT
+
+[PANEL 1] VISUAL: Mara's front door. Elena leaning on the frame, Mara with
+her keys. [DIALOGUE:ELENA] Can I tell you something that might ruin
+everything? [DIALOGUE:MARA] You've never asked permission before.
+
+[PANEL 2] VISUAL: Close on Elena, still. [DIALOGUE:ELENA] I'm scared that
+I'd wait for you forever. And I'm scared I'd be glad to.
+
+[CHOICE] ID: CHOICE_02_THE_DOOR PROMPT: Elena is waiting. Mara's heart is
+louder than the corridor light.
+
+[OPTION] ID: C2_A TEXT: Kiss her. EFFECT: Set together = 1986. NEXT:
+C02_PATH_A
+
+[OPTION] ID: C2_B TEXT: "I need time. Will you wait?" EFFECT: Set together
+= 1987. NEXT: C02_PATH_B
+
+[SCENE] ID: C02_PATH_A CONDITION: together == 1986 [PANEL] VISUAL: The
+kiss, against the door. Leaves doodles drift across the panel. [NARRATOR]
+Mara had spent her life believing she wasn't built for this. She had
+simply never been kissed by the right person. [DIALOGUE:ELENA] Was that
+okay? [DIALOGUE:MARA] Ask me again. In about ten seconds.
+
+[SCENE] ID: C02_PATH_B CONDITION: together == 1987 [PANEL] VISUAL: Elena
+steps back and nods. Mara's hand still on the key. [DIALOGUE:ELENA] I said
+forever, Ellison. A little longer won't kill me. [NARRATOR] Mara closed
+the door and slid down it to the floor, and sat there until the record
+upstairs stopped playing.
+
+[END]

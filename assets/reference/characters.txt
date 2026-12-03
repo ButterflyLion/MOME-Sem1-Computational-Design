@@ -1,0 +1,190 @@
+CHARACTER REFERENCE: THE QUIET BETWEEN STARS
+Descriptions used to keep character appearances, personalities, and behaviours
+consistent across all illustrations and scenes.
+
+ART STYLE FOR ALL CHARACTER ASSETS
+- Clean modern graphic-novel style: bold uniform black ink outlines, flat cel
+  shading, muted 1980s palette (warm browns, cream, navy), subtle paper texture.
+  (The game converts everything to pencil-grey, so line weight matters more
+  than colour.)
+- Every figure is turned three-quarters toward the viewer's RIGHT. The game
+  mirrors a figure when it stands on the right side of a panel.
+- One figure per PNG, transparent background, no floor shadow, no text.
+- Body files are full-figure or waist-up. Face files are head-and-shoulders.
+- File layout: assets/characters/<Name>/body/<file>.png
+               assets/characters/<Name>/faces/<file>.png
+
+=========================================================================
+MAIN CAST
+=========================================================================
+
+[CHARACTER] ID: MARA FULL_NAME: Mara Ellison AGE: 25 in 1984; 32 in 1991
+ROLE: Systems engineer and astronaut (Group Nine). Flew Asteria-7 in 1990.
+On December 29, 1991 she is CAPCOM in Mission Control — the only voice the
+crew of Asteria-9 can hear. Based on the novel's heroine.
+PERSONALITY: Intelligent, observant, quietly stubborn, disciplined, always early.
+A peacemaker who puts other people first, often too far. Has loved the stars
+since childhood and can name the faint ones. Believes she isn't "built for"
+romance until she meets Elena.
+MOTIVATION: To do work that matters, and to be someone her niece Pippa can be
+proud of. After her own flight, to be on the ground, with the people she loves.
+INTERNAL_CONFLICT: Confuses competence with worth; protects people by deciding
+for them; must learn that love means telling the truth and being seen.
+VISUAL_DESCRIPTION: Dark, curly brown hair; expressive brown eyes; practical,
+understated clothing. Navy training jumpsuit at work; cream sweater and brown
+jacket at home.
+VISUAL_CONTINUITY: Silver wristwatch inherited from her father. Often studying
+diagrams, adjusting the telescope, or holding very still while thinking.
+VOICE: Measured and direct. Dry humour when she feels safe. Under stress,
+sentences become short and precise. On the loop: calm, always calm.
+ASSETS: body/civilian_standing, civilian_torso_seated, suited_standing,
+training_standing_hands_in_pockets, training_standing_with_blueprints,
+training_torso_arms_crossed, training_torso_reaching_for_button,
+training_torso_seated_at_computer; faces/suited_with_helmet, training_amused,
+training_crying, training_determined, training_neutral, training_smiling,
+training_worried
+
+[CHARACTER] ID: ELENA FULL_NAME: Elena Varga AGE: 22 in 1984; 29 in 1991
+ROLE: Pilot and mission specialist on Asteria-9. After the accident she is the
+only conscious crew member in orbit.
+PERSONALITY: Charming, adventurous, confident on the surface, occasionally
+reckless. Uses humour to make difficult things manageable. Wanted to fly since
+childhood.
+BACKSTORY: Her father, a navy pilot, did not come home when she was six. He
+taught her that bravery is not being scared, and courage is being scared and
+going anyway.
+MOTIVATION: To be on the short list of people who have left the planet. Later:
+to have a home worth coming back to.
+INTERNAL_CONFLICT: Fears an ordinary life; fears being left; leaves the airlock
+hatch open on December 29 and must live with it.
+VISUAL_DESCRIPTION: Shoulder-length wavy blonde hair; open, expressive face;
+confident posture.
+VISUAL_CONTINUITY: Red flight notebook. Leans casually on things; in serious
+moments her expression becomes unusually still.
+VOICE: Quick, warm, playful. Teasing as affection. Plain and gentle when the
+stakes are high.
+ASSETS: body/civilian_standing, suited_standing, suited_torso_seated,
+training_standing_arms_crossed, training_standing_with_blueprints,
+training_torso_arms_crossed, training_torso_reaching_for_button,
+training_torso_seated_at_computer; faces/suited_with_helmet, training_amused,
+training_crying, training_determined, training_neutral, training_smiling,
+training_worried
+
+[CHARACTER] ID: THOMAS FULL_NAME: Thomas Reed AGE: 37 in 1984; 44 in 1991
+ROLE: Group Nine's instructor, then commander of Asteria-9. Elena's mentor —
+the one who fought for a woman to be allowed to pilot. On December 29 he finds
+and seals the hull breach, then falls unconscious with decompression sickness.
+PERSONALITY: Experienced, pragmatic, protective, disciplined.
+VISUAL_DESCRIPTION: Salt-and-pepper hair, steady expression, practical build.
+VISUAL_CONTINUITY: Stands squarely; framed near the centre of a group.
+VOICE: Calm, concise, authoritative. Rarely raises his voice.
+ASSETS: body/civilian_standing, civilian_torso_seated, suited_standing,
+training_standing_arms_crossed, training_standing_hands_in_pockets,
+training_standing_with_blueprints, training_torso_arms_crossed,
+training_torso_reaching_for_button; faces/neutral, suited_helmet_on
+
+[CHARACTER] ID: MARGARET FULL_NAME: Margaret Hayes AGE: 44 in 1984; 51 in 1991
+ROLE: Selection committee member, then flight director on December 29. Also
+the person who delivers the security-clearance warning to Mara.
+PERSONALITY: Analytical, intimidating, controlled. Knows what it is to be
+underestimated. Kinder than she lets anyone see.
+VISUAL_DESCRIPTION: Short dark wavy hair, glasses, gold earrings, composed
+expression; brown blazer and lanyard.
+VISUAL_CONTINUITY: Stands behind the controllers, framed by monitors. Upright
+and still.
+VOICE: Precise, economical. Never wastes words.
+ASSETS: body/standing_arms_crossed, standing_hands_in_pockets,
+standing_holding_laptop_in_one_hand, standing_labcoat,
+standing_working_on_tablet, torso_arms_crossed, torso_reaching_for_button,
+torso_seated, torso_seated_at_computer, torso_suited; faces/neutral
+
+[CHARACTER] ID: JAMES FULL_NAME: James Park AGE: 22 in 1984; 29 in 1991
+ROLE: Communications engineer and mission specialist, Group Nine. Mara's
+closest friend. Injured on the December 29 spacewalk; dies in orbit.
+PERSONALITY: Curious, thoughtful, somewhat awkward, talks too much when
+nervous. Has a crush on Mara; after she gently says no, he becomes her quiet
+protector and covers for her and Elena for years without ever asking.
+VISUAL_DESCRIPTION: Short dark curly hair, friendly, slightly uncertain
+expression.
+VISUAL_CONTINUITY: Tablet, clipboard, or headset. Hovers at the edge of group
+scenes before speaking up.
+VOICE: Thoughtful, lightly self-deprecating, technically careful.
+ASSETS: body/civilian_standing_arms_crossed, civilian_standing_hands_in_pockets,
+civilian_standing_laptop_in_arm, civilian_standing_tablet_in_hands,
+civilian_torso_arms_crossed, suited_standing, torso_reaching_for_button,
+torso_seated, torso_seated_at_computer; faces/neutral, suited_helmet_on
+
+=========================================================================
+SUPPORTING CAST
+=========================================================================
+
+[CHARACTER] ID: CELIA FULL_NAME: Celia Ellison AGE: 23 in 1984; 30 in 1991
+ROLE: Mara's younger sister and Pippa's mother. Mostly heard on the phone.
+Based on the novel's sister: the person who pushes Mara toward the programme
+and then leans on her for everything.
+PERSONALITY: Glamorous, charming in company, self-absorbed, quietly cruel
+when she doesn't get her way. Always the wronged party in her own story. Had
+Pippa at seventeen and has never forgiven the world for it.
+MOTIVATION: A bigger, shinier life — which, in 1991, means Geneva with her new
+husband Paul, and leaving Pippa behind.
+RELATIONSHIP TO MARA: Mara half-raised Pippa because Celia wouldn't. Mara has
+never once told Celia what she really thinks. In 1991 she finally takes Pippa.
+VISUAL_DESCRIPTION: Same brown eyes as Mara but straightened, voluminous
+blow-dried dark auburn hair; red lipstick; gold hoop earrings; shoulder-padded
+blazer over a silk blouse; high-waisted skirt; heeled pumps.
+VISUAL_CONTINUITY: Usually holding a corded telephone receiver; one hand on
+her hip; looks slightly past whoever she is talking to.
+VOICE: Bright and quick, then cool. Phrases demands as favours.
+ASSETS: body/standing_on_phone, standing_arms_crossed, torso_on_phone; 
+faces/neutral
+
+[CHARACTER] ID: PIPPA FULL_NAME: Philippa "Pippa" Ellison AGE: 6 in 1984;
+13 in 1991
+ROLE: Celia's daughter, Mara's niece — the person Mara most wants to be proud
+of her. Based on the novel's niece. Moves in with Mara in late 1991.
+PERSONALITY: Precocious, enormous vocabulary, obsessed with rockets and stars;
+at thirteen, guarded and prickly after years of being shuffled around, but
+still lights up when Mara names a constellation.
+RELATIONSHIP: Calls Mara "Aunt Mara" as a child and just "Mara" as a teen.
+Mara calls her "Pip". Asked Mara to bring her back a star.
+VISUAL_DESCRIPTION: Big dark-brown curls like her aunt's; brown eyes.
+  Age 6: denim dungarees, striped t-shirt, curly pigtails.
+  Age 13: oversized denim jacket, band t-shirt, jeans, white sneakers, backpack.
+VISUAL_CONTINUITY: The child's crayon rocket drawing pinned in Mara's office
+is hers. White sneakers by Mara's door in the endings.
+SCALE: Smaller than the adults. The game draws her body poses at 68% of an
+adult's height as a six-year-old and 90% as a thirteen-year-old (feet on the
+same floor line). Set in BODY_SCALE in engine/comic.js.
+VOICE: Child: excited, questions in a rush. Teen: short sentences, dry like
+Mara's.
+ASSETS: body/child_on_phone, child_with_drawing, teen_standing, child_smiling;
+faces/teen_smiling
+
+[CHARACTER] ID: DALE FULL_NAME: Dale Mercer AGE: 40 in 1991
+ROLE: Pilot of Asteria-9. Thomas's oldest friend in the programme. Dies in the
+depressurisation in the first minutes of the accident. Appears in flashbacks
+(the pin ceremony, the hangar) and in the launch-day crew line-up.
+PERSONALITY: Easygoing Texan, generous, the one who always lends people his
+aviator sunglasses and lets newcomers fly the back seat of the jet.
+VISUAL_DESCRIPTION: Sandy-blond short hair, neat moustache, sun-weathered
+friendly face, easy grin. Navy flight jumpsuit with ASTERIA patch, aviators
+hooked on the collar.
+VOICE: Slow, warm, joking.
+ASSETS: body/training_standing, suited_standing; faces/neutral, suited_helmet_on
+
+[CHARACTER] ID: SAMUEL FULL_NAME: Dr Samuel Okafor AGE: 55 in 1991
+ROLE: Flight surgeon at the Mission Control console on December 29. He reports
+James's death and tells the room that Thomas will not survive twelve hours
+without a hospital — the fact that makes the final choice impossible.
+PERSONALITY: Calm, gentle, exact. Has seen too much to waste words; never
+softens a fact but never delivers one cruelly. Quietly kind to Mara.
+VISUAL_DESCRIPTION: Black man in his mid-fifties; short grey-flecked hair;
+neat grey beard; wire-rimmed glasses; white short-sleeved shirt, dark tie, ID
+lanyard; communications headset with microphone boom.
+VISUAL_CONTINUITY: Seated at the surgeon's console, one hand pressed to his
+earpiece, reading vital signs.
+VOICE: Low, slow, clinical, kind.
+ASSETS: body/torso_seated_headset, standing_clipboard, torso_arms_crossed;
+faces/worried_headset
+
+[END]

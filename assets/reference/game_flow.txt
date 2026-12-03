@@ -1,0 +1,167 @@
+GAME FLOW AND CHOICE REFERENCE — THE QUIET BETWEEN STARS
+(an original story inspired by the structure of "Atmosphere" by Taylor Jenkins Reid)
+
+This file describes the routing. It is a companion to the story assets in
+/story.
+
+------------------------------------------------------------------------
+HOW THE STORY FOLLOWS THE BOOK
+------------------------------------------------------------------------
+The novel is told in two time-lines that alternate:
+  1. ONE DAY in the present (the disaster), told in short urgent sections.
+  2. SEVEN YEARS of the past, told in longer sections that build the love
+     story and explain why every word on that day matters.
+The game keeps that shape. Every chapter opens with a short
+"DECEMBER 29, 1991" frame (the disaster, moving forward a step each
+time) and then flashes back. Chapter 4 and Chapter 5 stay entirely in
+the present, because the two time-lines have finally met.
+
+ROLE MAP (game character -> role in the book's structure)
+  MARA      -> the astronomer-astronaut heroine; CAPCOM on the day
+  ELENA     -> the pilot she falls in love with; the one alone in orbit
+  MARGARET  -> flight director + selection committee; also the person
+               who delivers the "security clearance" warning
+  THOMAS    -> mission commander and Elena's mentor; on the crew
+  JAMES     -> the gentle friend with a crush on Mara who becomes her
+               protector and ally; on the crew; injured on the spacewalk
+  Off-panel (mentioned in captions / phone calls):
+  CELIA     -> Mara's self-absorbed younger sister
+  PIPPA     -> Celia's daughter; Mara half-raised her
+  DALE MERCER -> the crew's pilot
+
+THE SPACECRAFT
+  "Asteria" is a reusable orbiter with a laboratory/observation cabin
+  (background ORBITAL_OBSERVATORY) and an open payload bay. Mission
+  ASTERIA-9 is meant to deploy LANTERN, a deep-sky survey telescope.
+  EXTERIOR_SERVICE_PANEL = the payload-bay door latches. They must be
+  closed and sealed or the orbiter cannot survive re-entry.
+  EMERGENCY_OVERRIDE_KEY = the manual deorbit key in the cabin (its label
+  in the art reads BACKUP CONTROL). Turning it starts the burn home
+  without waiting for the ground.
+
+PRESENT vs PAST (visual language)
+  Every page is tagged era: "present" or "past".
+  PRESENT (Dec 29, 1991): ink-black page and background, hard square white
+    panel frames, high-contrast art, faint monitor scanlines, typewriter
+    (Courier) mission-log captions, and a blinking "LIVE · hh:mm CST"
+    mission clock in the corner. Feels like the night shift in Mission
+    Control.
+  PAST (1984–1991 flashbacks, and the 1992 epilogues): cream paper, soft
+    rounded hand-drawn frames, lighter pencil art, handwritten captions and
+    year stamp, leaf/star doodles. Feels like memory.
+  The endings return to PAST style for their epilogues ("months later"),
+  so the last image the player sees is always paper, not screens.
+
+------------------------------------------------------------------------
+STORY ORDER (5 chapters, every chapter ends in a choice)
+------------------------------------------------------------------------
+index.html        PROLOGUE: Dec 29 1991 — the spacewalk, the explosion,
+                  "I think it's just me." -> SEVEN YEARS EARLIER
+chapter_01.html   CHAPTER 1  THE CALL            (frame + 1984)
+                  -> CHOICE_01_COURAGE
+chapter_02.html   CHAPTER 2  STAR-STUFF          (frame + 1985–1986)
+                  -> CHOICE_02_THE_DOOR
+chapter_03.html   CHAPTER 3  THE THINGS WE HIDE  (frame + 1988–1991)
+                  -> CHOICE_03_THE_WARNING
+chapter_04.html   CHAPTER 4  THE LOOP            (Dec 29 1991 only)
+                  -> CHOICE_04_THE_TRUTH
+chapter_05.html   CHAPTER 5  THE COLOUR OF HOME  (Dec 29 1991 only)
+                  -> CHOICE_05_FINAL -> ENDING_A / ENDING_B / ENDING_C
+                  (the three endings live inside chapter_05.html)
+
+------------------------------------------------------------------------
+CHOICE IDS, VALUES AND WHAT THEY CHANGE LATER
+------------------------------------------------------------------------
+CHOICE_01_COURAGE  (Chapter 1, Mara's first flight in the T-38 jet, 1984)
+  C1_A  Mara admits she is terrified.        courage = "admitted"
+  C1_B  Mara insists she is fine.            courage = "hidden"
+  Changes:
+  - Ch1: A -> Elena tells her the difference between bravery and
+    courage (her father's lesson). B -> Elena jumps first and leaves
+    the lesson written in her red notebook for Mara to find.
+  - Ch5: Elena throws the lesson back at Mara before the final choice
+    ("You told me you were scared once" / "You never admit you're
+    scared"). Changes Elena's last line before blackout.
+
+CHOICE_02_THE_DOOR  (Chapter 2, Mara's doorway, 1986)
+  C2_A  Kiss her.                            together = "1986"
+  C2_B  Ask her to wait.                     together = "1987"
+  Changes:
+  - Ch3: B adds a page where Elena keeps her promise to wait and they
+    finally kiss a year later at the window, under Hercules.
+  - Ch3/Ch5: B adds the line "You made me wait a whole year" and
+    changes how many years they have "had" (five vs. four).
+
+CHOICE_03_THE_WARNING  (Chapter 3, the night before quarantine, 1991)
+  C3_A  Break it off to protect Elena's career.     warning = "broke_up"
+  C3_B  Tell Elena about the warning; decide together. warning = "told"
+  Changes:
+  - Ch3: A -> Elena calls from the payphone across the street and
+    refuses to be left. B -> they sit with the record player and
+    agree to deal with it after the mission.
+  - Ch4: A -> Elena says over the loop, "You tried to leave me to keep
+    me safe." B -> "We said after the mission. Hold me to that."
+  - Endings: changes what Mara says she is ready to do when Elena is
+    home (fight for it in the open vs. keep fighting together).
+
+CHOICE_04_THE_TRUTH  (Chapter 4, James dies; Margaret orders silence)
+  C4_A  Tell Elena now, against the order.    truth = "told"
+  C4_B  Follow the order and wait.            truth = "waited"
+  Changes:
+  - Ch4: A -> Elena hears it from Mara and keeps working. B -> Elena
+    works out the truth herself from the silence, and is hurt that
+    Mara kept it from her.
+  - Ch5: B adds a page where Elena asks, "Are you going to tell me
+    the truth this time?" Mara must earn back her voice.
+  - Ending C is the payoff for A: honesty all the way down.
+
+CHOICE_05_FINAL  (Chapter 5, the latches vs. Thomas's life)
+  The door is warped. 24 of 32 latches are closed. Margaret's plan is to
+  re-close every latch from the start, which misses the next landing
+  window by twelve hours. The flight surgeon believes Thomas will not
+  live that long. Elena wants to turn the BACKUP CONTROL key now.
+  C5_A  "It's your call. Whatever you choose, I'm here."  final = "her_call"
+  C5_B  Relay the order: close every latch first.          final = "procedure"
+  C5_C  Say it on the open loop — then back her.           final = "open_loop"
+
+ENDING ROUTES
+  C5_A -> ENDING_A  THE COLOUR BLUE        (the book's ending: she turns
+                    the key, blackout runs long, then "...Hi.")
+  C5_B -> ENDING_B  THE WEIGHT OF PROCEDURE (everyone does it right; the
+                    door holds; Thomas does not make it home)
+  C5_C -> ENDING_C  A DIFFERENT KIND OF COURAGE (Mara stops hiding, in
+                    front of the whole room — and the whole world)
+
+STATE-BASED DETAILS INSIDE THE ENDINGS
+  courage   -> Elena's last line before blackout
+  together  -> "four years" vs "five years" she is grateful for
+  warning   -> the final page: what they decide to do next
+  truth     -> whether Elena's first word is "Hi" or "You told me"
+
+------------------------------------------------------------------------
+STATE MODEL (stored by the engine)
+------------------------------------------------------------------------
+  state.choices  { CHOICE_01_COURAGE: "C1_A", ... }   stable choice IDs
+  state.flags    { courage, together, warning, truth, final }
+  State is saved in localStorage AND passed between chapter files in
+  the ?s= URL parameter, so the game also works when opened directly
+  from the file system.
+
+SCENE DATA MODEL
+  Each chapter HTML file holds its pages as data:
+    page   -> { year, when(state), panels[] }  or  { choice{...} }
+    panel  -> { w, h, bg, figs[], props[], text[], sfx[], doodles }
+  The story .txt files remain the human-editable script. When a line
+  changes in the .txt, update the matching panel in the chapter HTML.
+
+ART DIRECTION NOTES
+  - All character art faces screen-right. A character standing on the
+    RIGHT of a two-shot is mirrored (flip: true) so people face each
+    other.
+  - Everything is rendered in pencil-grey on cream paper with ink panel
+    borders (Heartstopper-style). Leaves and stars doodles appear only
+    in tender moments, like the book's flashes of wonder.
+  - Radio/loop dialogue uses a dashed bubble labelled with the speaker.
+
+Do not parse these files by splitting on commas. Dialogue contains
+commas and punctuation.

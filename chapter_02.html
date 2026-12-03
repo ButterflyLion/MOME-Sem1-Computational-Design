@@ -1,0 +1,242 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star-stuff · The Quiet Between Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/comic.css?v=9">
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="keep-state">&larr; cover</a>
+  <div class="chapter-name">Chapter Two · Star-stuff</div>
+  <span style="width:60px"></span>
+</header>
+<main class="book" id="comic"></main>
+
+<script src="engine/comic.js?v=11"></script>
+<script>
+/* Script: assets/story/chapter_02.txt */
+var F = function (s) { return s.flags; };
+
+Comic.start({
+  id: "ch2",
+  title: "Chapter Two",
+  unlocks: 3,
+  pages: [
+
+    /* ===== PRESENT: the door won't close ===== */
+    { era: "present", year: "DEC 29 1991", clock: "LIVE · 11:40 CST", panels: [
+      { w: 6, h: "xtall", bg: "MISSION_CONTROL", pos: "50% 30%",
+        figs: [{ c: "Margaret", p: "body/standing_working_on_tablet", x: 62, h: 74, flip: true }],
+        text: [
+          ["say", "r", "The right bay door won't latch from the cabin. If it stays open, they burn up on re-entry."],
+          ["say", "r", "Someone has to go outside and close it by hand."],
+          ["cap", "There was only one someone left."]
+        ] },
+      { w: 3, h: "tall", bg: "MISSION_CONTROL", pos: "30% 70%", dark: true,
+        figs: [{ c: "Mara", p: "faces/training_worried", x: 0, h: 76 }],
+        text: [["say", "r", "Elena, there's no one to check your suit. You'd be doing it alone.", "tail-l"]] },
+      { w: 3, h: "tall", bg: "ORBITAL_OBSERVATORY", pos: "30% 40%", dark: true,
+        figs: [{ c: "Elena", p: "faces/training_determined", x: 24, h: 76, flip: true }],
+        text: [
+          ["radio", "ELENA", "No. I'll do it *with* you. You'll be in my ear the whole time.", "l"],
+          ["radio", "ELENA", "I'm glad it's you in that chair, Mara.", "l"]
+        ] }
+    ] },
+
+    /* ===== PAST: the faint ones ===== */
+    { era: "past", year: "Autumn 1985", panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "30% 50%",
+        figs: [
+          { c: "Mara", p: "body/civilian_standing", x: 8, h: 76 },
+          { c: "Elena", p: "body/civilian_standing", x: 58, h: 76, flip: true }
+        ],
+        doodles: { kind: "star", n: 3 },
+        text: [
+          ["cap", "Mara's apartment. The telescope by the window. A clear night, for once."],
+          ["say", "r", "Teach me the faint ones. Anyone can find the Plough."],
+          ["say", "l", "Hercules, then. Four stars in a crooked little square. They call it the Keystone."]
+        ] },
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "20% 40%", dark: true,
+        figs: [{ c: "Elena", p: "body/civilian_standing", h: 262, b: -168, x: 0 }],
+        text: [["say", "l", "He's upside down."]] },
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "60% 40%", dark: true,
+        figs: [{ c: "Mara", p: "body/civilian_standing", h: 262, b: -168, x: 26, flip: true }],
+        doodles: { kind: "star", n: 2 },
+        text: [["say", "r", "He's always upside down. He doesn't seem to mind."]] }
+    ] },
+
+    { era: "past", year: "Autumn 1985", panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "40% 50%", dark: true,
+        figs: [
+          { c: "Mara", p: "body/civilian_standing", h: 262, b: -168, x: 2 },
+          { c: "Elena", p: "body/civilian_standing", h: 262, b: -168, x: 50, flip: true }
+        ],
+        doodles: { kind: "star", n: 6 },
+        text: [
+          ["say", "l", "Almost every atom in you was made inside a star that died before the sun was born."],
+          ["say", "r", "So I'm second-hand."],
+          ["say", "l", "You're star-stuff. It's the nicest thing I know."]
+        ] },
+      { w: 6, h: "short",
+        doodles: { kind: "star", n: 5 },
+        text: [
+          ["cap", "Elena didn't look through the telescope again for a long time.", "center"],
+          ["cap", "Mara pretended not to notice.", "center"]
+        ] }
+    ] },
+
+    /* ===== PAST: records ===== */
+    { era: "past", year: "Winter 1985", panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "80% 60%", dark: true,
+        // torso-up: drawn larger than the panel, legs out of frame
+        figs: [{ c: "Elena", p: "body/civilian_standing", x: 60, h: 140, b: -86, flip: true }],
+        props: [{ o: "record_player", x: 6, y: 62, w: 30 }],
+        sfx: [{ t: "tik tik tik", x: 6, y: 44, s: 26, r: -6 }],
+        text: [
+          ["cap", "Rain on the glass. Elena, flipping through Mara's records."],
+          ["say", "r", "You only own sad women with guitars."],
+          ["say", "l", "I own *good* women with guitars."],
+          ["say", "r", "Next week I'm bringing you a record about a man lost in space. You'll hate it. Then you'll play it every day."]
+        ] },
+      { w: 6, h: "short",
+        props: [{ o: "record_player", x: 40, y: 18, w: 20 }],
+        doodles: { kind: "leaf", n: 4 },
+        text: [
+          ["cap", "She was right."],
+          ["cap", "Mara played it every day.", "right"]
+        ] }
+    ] },
+
+    /* ===== PAST: James ===== */
+    { era: "past", year: "Spring 1986", panels: [
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "30% 50%",
+        figs: [{ c: "James", p: "body/civilian_standing_hands_in_pockets", x: 14, h: 72 }],
+        text: [
+          ["cap", "After hours at the simulator."],
+          ["say", "l", "Mara, would you— want to get dinner? Just us. Like a—"]
+        ] },
+      { w: 3, h: "tall", bg: "TRAINING_HANGAR", pos: "70% 50%",
+        figs: [{ c: "Mara", p: "body/training_standing_hands_in_pockets", x: 30, h: 72, flip: true }],
+        text: [["say", "r", "James. You're one of my favourite people on this planet."]] },
+      { w: 6, h: "short", bg: "TRAINING_HANGAR", pos: "40% 60%",
+        figs: [{ c: "James", p: "faces/neutral", x: 2, h: 100 }],
+        text: [["say", "r", "That's a no with a very nice bow on it.", "tail-l"]] },
+      { w: 6, h: "xtall", bg: "TRAINING_HANGAR", pos: "60% 60%",
+        figs: [
+          { c: "James", p: "body/civilian_torso_arms_crossed", x: 4, h: 54 },
+          { c: "Mara", p: "body/training_torso_arms_crossed", x: 58, h: 54, flip: true }
+        ],
+        text: [
+          ["say", "l", "Can I say one thing? Whatever you're figuring out... this place wouldn't forgive it. | I would. I'd be in your corner. Always."],
+          ["say", "r", "I don't know what you mean."],
+          ["say", "l", "Okay. The offer stands anyway.", "small"]
+        ] }
+    ] },
+
+    /* ===== PAST: pins ===== */
+    { era: "past", year: "August 1986", panels: [
+      { w: 6, h: "xtall", bg: "LAUNCH_FACILITY", pos: "50% 50%",
+        figs: [
+          { c: "Thomas", p: "body/training_standing_hands_in_pockets", x: 4, h: 74 },
+          { c: "Dale", p: "body/training_standing", x: 26, h: 72 },
+          { c: "James", p: "body/civilian_standing_hands_in_pockets", x: 44, h: 70, flip: true },
+          { c: "Elena", p: "body/training_standing_arms_crossed", x: 60, h: 72, flip: true },
+          { c: "Mara", p: "body/training_standing_hands_in_pockets", x: 76, h: 72, flip: true }
+        ],
+        props: [{ o: "mission_patch", x: 70, y: 4, w: 14, r: 8 }],
+        text: [
+          ["cap", "Group Nine gets its pins."],
+          ["say", "l", "Congratulations. You're not candidates any more. | You're the people we send."]
+        ] },
+      { w: 6, h: "short",
+        doodles: { kind: "mix", n: 6 },
+        text: [["cap", "That night, Elena walked Mara home. Neither of them was tired.", "center"]] }
+    ] },
+
+    /* ===== PAST: the door ===== */
+    { era: "past", year: "August 1986", panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "95% 50%", dark: true,
+        figs: [
+          { c: "Elena", p: "body/civilian_standing", x: 14, h: 72 },
+          { c: "Mara", p: "body/civilian_standing", x: 52, h: 72, flip: true }
+        ],
+        text: [
+          ["say", "l", "Can I tell you something that might ruin everything?"],
+          ["say", "r", "You've never asked permission before."]
+        ] },
+      { w: 6, h: "tall", bg: "MARA_APARTMENT", pos: "80% 40%", dark: true,
+        figs: [{ c: "Elena", p: "body/civilian_standing", h: 262, b: -168, x: 16 }],
+        text: [
+          ["say", "r", "I'm scared I'd wait for you forever.", "tail-l"],
+          ["say", "r", "And I'm scared I'd be glad to.", "tail-l"]
+        ] }
+    ] },
+
+    { era: "past", year: "August 1986",
+      choice: {
+        id: "CHOICE_02_THE_DOOR",
+        prompt: "Elena is waiting. Mara's heart is louder than the corridor light.",
+        options: [
+          { key: "C2_A", text: "Kiss her.", set: { together: "1986" } },
+          { key: "C2_B", text: "“I need time. Will you wait?”", set: { together: "1987" } }
+        ]
+      } },
+
+    /* --- C2_A: the kiss --- */
+    { era: "past", year: "August 1986", when: function (s) { return F(s).together === "1986"; }, panels: [
+      { w: 6, h: "xtall", art: "characters/Mara_Elena_kissing", artAlt: "Elena and Mara kissing", pos: "50% 30%", bottom: true,
+        doodles: { kind: "leaf", n: 9 },
+        text: [
+          ["cap", "Mara had spent her whole life believing she wasn't built for this."],
+          ["cap", "She had simply never been kissed by the right person.", "right"]
+        ] },
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "90% 40%", dark: true,
+        figs: [{ c: "Elena", p: "body/civilian_standing", h: 262, b: -168, x: 0 }],
+        text: [["say", "l", "Was that okay?"]] },
+      { w: 3, h: "tall", bg: "MARA_APARTMENT", pos: "90% 40%", dark: true,
+        figs: [{ c: "Mara", p: "body/civilian_standing", h: 262, b: -168, x: 26, flip: true }],
+        doodles: { kind: "leaf", n: 3 },
+        text: [["say", "r", "Ask me again. In about ten seconds."]] }
+    ] },
+
+    /* --- C2_B: wait --- */
+    { era: "past", year: "August 1986", when: function (s) { return F(s).together === "1987"; }, panels: [
+      { w: 6, h: "xtall", bg: "MARA_APARTMENT", pos: "95% 50%", dark: true,
+        figs: [
+          { c: "Elena", p: "body/civilian_standing", x: 14, h: 72 },
+          { c: "Mara", p: "body/civilian_standing", x: 52, h: 72, flip: true }
+        ],
+        text: [
+          ["say", "l", "I said forever, Ellison. A little longer won't kill me."],
+          ["cap", "She kissed Mara's knuckles. Just that. Then she went.", "right"]
+        ] },
+      { w: 6, h: "tall", bg: "MARA_APARTMENT", pos: "60% 70%", dark: true,
+        figs: [{ c: "Mara", p: "body/civilian_torso_seated", x: 30, h: 70 }],
+        text: [
+          ["cap", "Mara closed the door and slid down it to the floor,"],
+          ["cap", "and sat there until the record upstairs stopped playing.", "right"]
+        ] }
+    ] }
+  ],
+
+  end: function (s) {
+    var kissed = F(s).together === "1986";
+    return {
+      title: "End of Chapter Two",
+      text: kissed
+        ? "August 1986. The night they became the people we send — and the night they became each other's."
+        : "Mara asked for time. Elena promised to wait. Some promises are the bravest thing a person can make.",
+      recap: "Next: five years of hiding in plain sight.",
+      href: "chapter_03.html",
+      label: "Chapter Three: The Things We Hide"
+    };
+  }
+});
+</script>
+</body>
+</html>
